@@ -165,6 +165,31 @@ details.hlp{margin:6px 0 0}
 details.hlp>summary{cursor:pointer;list-style:none;font-size:12px;color:#94a3b8}
 details.hlp>summary::-webkit-details-marker{display:none}
 details.hlp>p{margin:4px 0 0}
+
+/* v4 : interface de trading en cartes (comptes, anneau de séance, trade en cours) */
+.hd2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:2px 0 12px}
+.hd2 h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+.hd2 .sub{font-size:12px;color:#7dd3fc;margin-top:2px}
+.en{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:#08080b;font-weight:800;font-size:13px;white-space:nowrap}
+.acc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.acc2 button{text-align:left;padding:12px 14px;border-radius:18px;background:#08080b;border:1px solid var(--border);color:#fff;font:inherit}
+.acc2 button.sel{border-color:var(--accent1);background:rgba(255,255,255,.05)}
+.acc2 b{display:block;font-size:20px;margin-top:2px}
+.hero2{border-radius:24px;border:1px solid var(--border);padding:16px;margin-bottom:10px;background:radial-gradient(120% 120% at 100% 0%,rgba(80,120,255,.12),transparent 60%),#07080c}
+.hero2 .big{font-size:40px;font-weight:800;letter-spacing:-1px;margin-top:6px}
+.mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mini3>div{border-radius:16px;border:1px solid var(--border);background:#08080b;padding:10px;text-align:center}
+.mini3 span{display:block;color:#94a3b8;font-size:11px;margin-bottom:2px}
+.mini3 b{font-size:15px}
+.sc{border-radius:22px;border:1px solid rgba(34,197,94,.35);background:linear-gradient(180deg,rgba(34,197,94,.08),transparent),#07090a;padding:14px;margin-bottom:10px}
+.ring{position:relative;width:240px;height:240px;margin:6px auto 12px}
+.ring svg{position:absolute;inset:0}
+.ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px}
+.ring .ctr .v{font-size:34px;font-weight:800;margin:2px 0}
+#ringArc{transition:stroke-dasharray .6s ease,stroke .3s}
+.dealc{border-radius:22px;border:1px solid var(--border);background:#07080c;padding:14px;margin-bottom:10px}
+.cdw{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.btn.go2:not(.gh):not(.st){background:linear-gradient(90deg,#16a34a,#22c55e);border-color:transparent;color:#04130a;font-weight:800}
 </style></head>
 <body>
 <div id="splash"><img alt="iMi BMAX" src="/splash.jpg" onerror="this.style.display='none'"><div class="by">By MyziMind Oz</div>
@@ -275,29 +300,35 @@ details.hlp>p{margin:4px 0 0}
 <details class="hlp"><summary>ℹ️ Comment lire ce classement</summary><p class="k">Les paires les plus nettes sont en premier, mises à jour chaque minute. Signaux réservés aux paires avec un gain de 80 à 92 %. Indicatif seulement : ce n'est pas une garantie de gain. En touchant une paire, le sens se règle sur son signal ; tu peux le changer.</p></details>
 <div class="dock"><div class="g2"><button class="go" id="go">GO</button><button class="stp" id="stop2">STOP</button></div></div></div>
 
-<div id="cfg" hidden style="padding-bottom:110px"><button class="bk" data-b="home">‹ Retour</button><div class="v" style="margin-bottom:8px">Étape 1 sur 2 · Mise, gain et durée</div>
-<div class="cd"><div class="tc"><span class="k">Compte utilisé</span><span class="pill o" id="cM"></span></div></div>
-<div class="cd"><div class="lb" style="margin-top:0">Mise de départ (USD)</div><div class="chips" id="cB" style="--c:5"></div><p class="k" id="cLock" style="margin:6px 0 0"></p>
-<details class="hlp"><summary>ℹ️ Martingale</summary><p class="k">Après une perte, mise suivante = mise de départ + pertes de la série ÷ gain de la paire (environ ×2,1 à ×2,25). Un gain ramène à la mise de départ.</p></details>
-<div class="tc" style="margin-top:6px"><span class="k"><b>Mises</b> après 0, 1, 2, 3 pertes</span><b id="mgEx"></b></div></div>
+<div id="cfg" hidden style="padding-bottom:110px"><button class="bk" data-b="home">‹ Retour</button>
+<div class="hd2"><div><h2>Trading automatique</h2><div class="sub">Étape 1 sur 2 · Mise, gain et durée</div></div><span class="en" id="cEn">⚡ –</span></div>
+<div class="acc2"><button id="cAD"><span class="k">Démo</span><b id="cAdB"></b></button><button id="cAR"><span class="k">Réel</span><b id="cArB"></b></button></div>
+<div class="hero2"><div class="tc"><span class="k">Solde · compte utilisé</span><span class="pill o" id="cM"></span></div><div class="big" id="cBig"></div></div>
+<div class="cd"><div class="lb" style="margin-top:0">Mise par trade (USD)</div><div class="chips" id="cB" style="--c:5"></div><p class="k" id="cLock" style="margin:6px 0 0"></p></div>
+<div class="sc"><div class="tc"><b>🛡 Martingale</b><span class="pill w">active</span></div>
+<div class="tc" style="margin-top:8px"><span class="k"><b>Mises</b> après 0, 1, 2, 3 pertes</span><b id="mgEx"></b></div>
+<details class="hlp"><summary>ℹ️ Comment ça marche</summary><p class="k">Après une perte, mise suivante = mise de départ + pertes de la série ÷ gain de la paire (environ ×2,1 à ×2,25). Un gain ramène à la mise de départ.</p></details></div>
 <div class="cd"><div class="lb" style="margin-top:0">Gain à atteindre (USD)</div><div class="chips" id="cG" style="--c:4"></div><p class="k" style="margin:6px 0 0">La séance s'arrête dès que ce gain est atteint.</p></div>
 <div class="cd"><div class="lb" style="margin-top:0">Durée de chaque trade</div><div class="chips" id="cD" style="--c:4"></div></div>
+<div class="mini3"><div><span>Mise</span><b id="m3a"></b></div><div><span>Durée</span><b id="m3b"></b></div><div><span>Objectif</span><b id="m3c"></b></div></div>
 <div class="dock"><div class="k" id="cSum" style="text-align:center;margin-bottom:6px"></div><button class="btn cta" id="nx">Suivant : paire et sens ›</button></div></div>
 
-<div id="run" hidden><div class="cd">
-<div class="tc" style="margin-bottom:8px"><span class="pill">Trade <b id="rK"></b></span><span class="pill o" id="rL"></span></div><div class="pill" id="rP" style="margin-bottom:8px"></div>
-<div class="g2"><div><div class="k">Prochaine mise</div><div class="v" id="rA"></div></div><div><div class="k" id="rBl"></div><div class="v" id="rB"></div></div></div></div>
-<div class="cd"><div class="k">Bénéfice de la séance</div><div class="v" style="font-size:26px" id="rN"></div><div class="bar" style="margin-top:8px"><div id="pb"></div></div><div class="k" id="rG" style="margin-top:4px"></div></div>
+<div id="run" hidden>
+<div class="hd2"><div><h2>Séance en cours</h2><div class="sub">Trading automatique · au travail</div></div><span class="pill o" id="rL"></span></div>
+<div class="ring"><svg viewBox="0 0 240 240" width="240" height="240"><circle cx="120" cy="120" r="100" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12"/><circle id="ringArc" cx="120" cy="120" r="100" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 628.3" transform="rotate(-90 120 120)"/></svg><div class="ctr"><div class="k">Résultat de la séance</div><div class="v" id="rN"></div><div class="k" id="rG"></div></div></div>
+<div class="bar" hidden><div id="pb"></div></div>
+<div class="dealc"><div class="tc"><b>Trade <span id="rK"></span></b><span class="pill" id="rP"></span></div>
+<div class="tc" style="margin-top:10px"><span class="k">Clôture dans</span><span class="cdw" id="rCd">–</span></div>
+<div class="g2" style="margin-top:10px"><div><div class="k">Prochaine mise</div><div class="v" id="rA"></div></div><div><div class="k" id="rBl"></div><div class="v" id="rB"></div></div></div></div>
 <button class="stp big" id="stop">STOP</button><button class="btn gh" id="pz">Pause</button>
-<div id="gcard"><div class="tc"><span class="k"><b>Évolution de la séance</b></span><b id="gNet"></b></div><svg id="gsv" viewBox="0 0 320 150" width="100%" height="150" style="margin-top:6px"></svg></div>
-<p id="rS" class="k" style="color:#f5b942;margin:0 0 8px;min-height:16px"></p><div id="cards"></div>
+<div id="gcard"><div class="tc"><span class="k"><b>Parcours de la séance</b></span><b id="gNet"></b></div><svg id="gsv" viewBox="0 0 320 150" width="100%" height="150" style="margin-top:6px"></svg></div>
+<p id="rS" class="k" style="color:#f5b942;margin:0 0 8px;min-height:16px"></p><div class="lb" style="margin:4px 0 6px">Trades de la séance</div><div id="cards"></div>
 <p class="k" style="margin:0">Un trade déjà ouvert va jusqu'à son terme.</p></div>
 
-<div id="res" hidden><div class="cd"><div class="tc"><span class="k" id="eT"></span><span class="pill" id="eBd"></span></div>
-<div class="v" style="font-size:28px;margin:4px 0" id="eN"></div><div class="k" id="eP"></div><div class="k" id="eE" style="color:#86efac;margin-top:6px"></div>
-<div class="g2" style="margin-top:10px"><div class="cd" style="margin:0"><div class="k">Trades gagnés</div><div class="v" id="eW"></div></div><div class="cd" style="margin:0"><div class="k">Taux de victoire</div><div class="v" id="eR"></div></div></div>
-<div class="cd" style="margin:10px 0 0"><div class="k" id="eBl"></div><div class="v" id="eB"></div></div></div>
-<button class="btn" id="again">Commencer un nouveau trading</button><button class="btn gh" id="menu">Retour au menu</button></div>
+<div id="res" hidden><div class="hd2"><div><h2>Résultat de la séance</h2><div class="sub" id="eT"></div></div><span class="pill" id="eBd"></span></div>
+<div class="cd" style="text-align:center;padding:22px 14px"><div class="k">Séance terminée</div><div class="v" style="font-size:46px;margin:6px 0" id="eN"></div><div class="k" id="eP"></div><div class="k" id="eE" style="color:#86efac;margin-top:6px"></div></div>
+<div class="mini3"><div><span>Trades gagnés</span><b id="eW"></b></div><div><span>Taux de victoire</span><b id="eR"></b></div><div><span id="eBl"></span><b id="eB"></b></div></div>
+<button class="btn go2" id="again">Commencer un nouveau trading</button><button class="btn gh" id="menu">Retour au menu</button></div>
 
 <div id="learn" hidden><div class="lb" style="margin-top:0">Photos du mentor</div>
 <div class="cd" id="phAdd" hidden><input id="phFile" type="file" accept="image/*" hidden><input id="phCap" maxlength="200" placeholder="Légende (facultatif)"><button class="btn" id="phBtn" style="margin:8px 0 0">＋ Ajouter une photo</button></div>
@@ -521,7 +552,7 @@ function render(){
   document.querySelectorAll('.poT').forEach(a=>a.textContent='Ouvrir Pocket Option');
   $('hBd').textContent=bal(S.bal.demo);$('hBr').textContent=bal(S.bal.real);
   $('mD').classList.toggle('sel',S.mode==='demo');$('mR').classList.toggle('sel',S.mode==='real');
-  $('mN').textContent=S.real_ok?'':'Mode réel verrouillé : il faut un compte connecté avec au moins $1 de solde réel et un groupe autorisé.';
+  $('mN').textContent=S.real_ok?'':'Mode réel verrouillé pour ton compte : contacte le mentor.';
   const m=S.tr[modeKey()];
   $('hT').textContent=m.w+m.l;$('hW').textContent=m.w;$('hN').textContent=sg(m.n);$('hN').className='v '+cls(m.n);
   const connected=S.conn.demo||S.conn.real;
@@ -651,6 +682,12 @@ function renderCfg(){
   if(!S||!S.pairs)return;
   const p=S.pairs[S.p];
   $('cM').textContent=S.mode==='real'?'RÉEL':'DÉMO';
+  $('cAdB').textContent=bal(S.bal.demo);$('cArB').textContent=bal(S.bal.real);
+  $('cAD').classList.toggle('sel',S.mode==='demo');$('cAR').classList.toggle('sel',S.mode==='real');
+  $('cBig').textContent=bal(S.bal[S.mode]);
+  const unl=S.limit.unlimited_until&&S.limit.unlimited_until*1000>Date.now(),lft=Math.max(0,S.limit.limit-S.limit.used)+(S.limit.credits||0);
+  $('cEn').textContent='⚡ '+(unl?'illimité':lft+' trade(s) restant(s)');
+  $('m3a').textContent='$'+f2(S.base);$('m3b').textContent=S.dur+' s';$('m3c').textContent='$'+f2(S.goal);
   chips('cB',BASES,S.base,v=>act('/api/config',{base:v}),v=>'$'+v);
   const locked=(S.bal.real||0)<1000,bs=$('cB').children;
   BASES.forEach((v,i)=>{if(v>=10&&locked&&bs[i]){bs[i].disabled=true;bs[i].style.opacity='.45';bs[i].textContent='$'+v+' 🔒';}});
@@ -667,12 +704,14 @@ function renderRun(){
   $('rP').textContent=S.pairs[S.p].n+' · '+DL(S.dir);
   $('rA').textContent='$'+f2(S.next);
   $('rBl').textContent='Solde '+(m==='real'?'réel':'démo');$('rB').textContent=bal(S.bal[m]);
-  $('rN').textContent=sg(S.net);$('rN').className='v '+cls(S.net);$('rN').style.fontSize='26px';
+  $('rN').textContent=sg(S.net);$('rN').className='v '+cls(S.net);
   const gp=Math.max(0,Math.min(100,100*S.net/(S.goal||1)));$('pb').style.width=gp+'%';$('rG').textContent='Objectif $'+f2(S.goal)+' · '+Math.round(gp)+' %';
   $('pz').textContent=S.paused?'Reprendre':S.pause_req?'Annuler la pause':'Pause';
   $('rS').textContent=S.err||S.end_reason||'';
   drawChart();
   const now=Date.now()/1000;
+  {const fr=Math.max(0,Math.min(1,Math.abs(S.net)/(S.goal||1))),C=628.3,arc=$('ringArc');arc.setAttribute('stroke-dasharray',(fr*C)+' '+C);arc.setAttribute('stroke',S.net<0?'#ef4444':'#22c55e');
+   const op=S.trades.find(t=>t.st==='open');$('rCd').textContent=op?'0:'+String(Math.max(0,Math.ceil(op.end-now))).padStart(2,'0'):'–';}
   const sl=[];let cur=null;
   S.trades.forEach(t=>{if(!cur||cur.closed){cur={steps:[],net:0,closed:false,open:false};sl.push(cur);}
     cur.steps.push(t);if(t.st==='open')cur.open=true;else{cur.net+=t.pnl;if(t.st==='win')cur.closed=true;}});
@@ -716,7 +755,7 @@ function renderProf(){
   const rows=S.lb[lbMode];
   const me=S.me[lbMode];
   let h=rows.map(r=>lrow(r)).join('');
-  if(!rows.some(r=>r.me))h+='<div class="k" style="margin:6px 0 2px">Ta position ('+me.t+'/'+S.min_trades+' trades pour être classé)</div>'+lrow(me);
+  if(!rows.some(r=>r.me)){if(me.p>0)h+='<div class="k" style="margin:6px 0 2px">Ta position ('+me.t+'/'+S.min_trades+' trades pour être classé)</div>'+lrow(me);else h+='<div class="k" style="margin:6px 0 2px">Seuls les joueurs en gains apparaissent dans le classement.</div>';}
   $('lbl').innerHTML=h||'<div class="k">Aucun utilisateur classé pour le moment.</div>';
 }
 function lvBadge(n){n=n||0;if(n<1)return '';const t=LEVEL_THEMES[n];return '<span title="'+LEVEL_NAMES[n]+'" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:linear-gradient(135deg,'+t.a1+','+t.a2+');box-shadow:0 0 6px '+t.glow+'"></span>';}
@@ -1034,6 +1073,7 @@ $('tAd').onclick=()=>show('admin');
 document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>show(b.dataset.b));
 $('mD').onclick=()=>act('/api/config',{mode:'demo'});
 $('mR').onclick=()=>act('/api/config',{mode:'real'});
+$('cAD').onclick=()=>act('/api/config',{mode:'demo'});$('cAR').onclick=()=>act('/api/config',{mode:'real'});
 $('goA').onclick=()=>show('acct');
 document.querySelectorAll('#pSeg .ch').forEach(b=>b.onclick=()=>{profTab=b.dataset.p;renderProf();});
 $('goP').onclick=()=>{
