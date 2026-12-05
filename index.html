@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='13' fill='%23050507'/%3E%3Ccircle cx='14' cy='22' r='5' fill='%23fff'/%3E%3Ccircle cx='30' cy='22' r='5' fill='%23fff'/%3E%3Cpath d='M19 22h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iMi BMAX</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#05070b;
+  --accent1:#e11d48;
+  --accent2:#f59e0b;
+  --glow:rgba(225,29,72,.38);
+  --card:rgba(255,255,255,.035);
+  --border:color-mix(in srgb,var(--accent1) 55%,rgba(255,255,255,.08));
+}
+*{box-sizing:border-box;transition:background-color .8s ease,border-color .8s ease,box-shadow .8s ease}
+body{margin:0;background:var(--bg);color:#f8fafc;font:14px/1.4 system-ui,-apple-system,sans-serif;transition:background 1.2s ease}
+#ph{position:relative;overflow:hidden;min-height:100vh;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+#ph>*:not(#wm):not(.defs):not(#hudGrid){position:relative;z-index:2}
+#hudGrid{position:fixed;inset:0;background-image:radial-gradient(circle at 50% 18%,var(--glow),transparent 62%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,28px 28px,28px 28px;pointer-events:none;z-index:0}
+#wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:.26;pointer-events:none;z-index:1;animation:floatHero 6s ease-in-out infinite}
+#wm svg{width:100%;height:100%;max-width:440px}
+@keyframes floatHero{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
+@keyframes pulseEye{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.96)}}
+[hidden]{display:none!important}
+button{font:inherit;color:#f8fafc;border:1px solid var(--border);background:var(--card);border-radius:14px;cursor:pointer;backdrop-filter:blur(8px)}
+input,select{width:100%;height:42px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,.55);color:#f8fafc;padding:0 10px;font:inherit;backdrop-filter:blur(6px)}
+.cd{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px 13px;margin-bottom:10px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.k{color:#cbd5e1;font-size:12px;opacity:.82}.v{font-size:18px;font-weight:600}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tc{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{width:100%;height:46px;font-weight:600;border:0;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;margin-bottom:8px;box-shadow:0 4px 18px var(--glow)}
+.btn.st{background:transparent;border:1px solid #ef4444;color:#fca5a5;box-shadow:none}
+.btn.gh{background:var(--card);border:1px solid var(--border);box-shadow:none}
+.pr{width:100%;text-align:left;padding:10px 12px;margin-bottom:6px}
+#gateScr{position:fixed;inset:0;z-index:90;background:#07080c;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#gateScr.on{display:flex}
+#gateScr .ic{font-size:54px;margin-bottom:10px}
+#gateScr .btn{max-width:360px;margin-top:14px}
+.sr{padding:10px 12px;margin-bottom:8px}
+.sr .stp2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;margin-top:6px;border-radius:12px;background:rgba(15,23,42,.45);border:1px solid var(--border);font-size:14px}
+.dg{color:#fca5a5;border-color:rgba(239,68,68,.5)!important}
+.pr.sg{border-color:rgba(34,197,94,.45)}
+#tabs{display:none!important}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.mt{position:relative;border-radius:22px;padding:14px;min-height:176px;display:flex;flex-direction:column;gap:6px;color:#fff;border:1px solid rgba(255,255,255,.2);overflow:hidden;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.mt::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.35));pointer-events:none}
+.mt>*{position:relative}
+.mt .mi{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.28)}
+.mt .mi svg{width:27px;height:27px}
+.mt .mn{font-size:19px;font-weight:800;margin-top:2px}
+.mt .ms{font-size:12px;font-weight:600;opacity:.95;min-height:16px;line-height:1.3}
+.mt .mc{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.mt .mc button{height:28px;padding:0 10px;font-size:12px;font-weight:700;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.3);color:#fff;text-shadow:none}
+.t1{background:var(--accent1);background:linear-gradient(145deg,var(--accent1),color-mix(in srgb,var(--accent1) 30%,#000))}
+.t2{background:var(--accent2);background:linear-gradient(145deg,var(--accent2),color-mix(in srgb,var(--accent2) 30%,#000))}
+.t3{background:var(--accent1);background:linear-gradient(145deg,color-mix(in srgb,var(--accent1) 55%,var(--accent2)),color-mix(in srgb,var(--accent1) 22%,#000))}
+.t4{background:var(--accent2);background:linear-gradient(145deg,color-mix(in srgb,var(--accent2) 55%,var(--accent1)),color-mix(in srgb,var(--accent2) 22%,#000))}
+#secBar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+#secBar .sbT{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
+#secBar .sbT svg{width:20px;height:20px}
+body.lock #secBar,body.lock .bk{display:none!important}
+.tr{font-weight:700;font-size:12px;opacity:.85}
+.tr.up{color:#4ade80;opacity:1}
+.tr.down{color:#f87171;opacity:1}
+.pr.sel{border-color:var(--accent1);box-shadow:0 0 0 1px var(--accent1) inset}
+.k{font-weight:600}.k b,b{font-weight:800}.k b{color:#fff}.lb{font-weight:800}.v{font-weight:800}
+#tabs .ch{padding:0 13px;font-size:14px;font-weight:700}
+#ubar{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--accent1);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden}
+.av.big{width:58px;height:58px;font-size:22px}
+#ubar .un{font-weight:800;font-size:15px;line-height:1.2}
+#nPill{margin-left:auto;font-size:12px;font-weight:800;padding:7px 13px;border-radius:999px;border:1px solid #3b82f6;color:#93c5fd;background:rgba(59,130,246,.14);cursor:pointer}
+.seg{display:flex;gap:6px;margin:0 0 10px}
+.seg .ch{flex:1;height:38px;font-size:13px;font-weight:800}
+.ph{border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:12px;background:var(--card)}
+.ph .wr{position:relative}.ph .del{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;height:auto;width:auto;cursor:pointer}
+.ph img{width:100%;display:block;max-height:430px;object-fit:cover}
+.ph .cp{padding:10px 12px 4px;font-weight:700;line-height:1.4}
+.mood{display:flex;gap:6px;padding:8px 10px 10px;flex-wrap:wrap;align-items:center}
+.mood button{border:1px solid var(--border);background:transparent;border-radius:999px;padding:5px 11px;font-size:16px;color:inherit;cursor:pointer;height:auto;width:auto}
+.mood button.on{border-color:var(--accent1);background:rgba(255,255,255,.14)}
+.mood button small{font-weight:800;margin-left:5px;font-size:12px}
+.dayrow{display:grid;grid-template-columns:112px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.dayrow:last-child{border-bottom:0}
+.bar2{height:9px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.bar2 i{display:block;height:100%;border-radius:6px}
+#gcard{border-radius:18px;padding:12px;margin:12px 0;border:1px solid var(--border)}
+.chips{display:grid;gap:6px;grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}
+.ch{height:44px;position:relative;font-weight:500}
+.ch.sel{border-color:var(--accent1);background:color-mix(in srgb, var(--accent1) 24%, transparent);box-shadow:0 0 12px var(--glow)}
+.ch small{position:absolute;top:2px;right:4px;font-size:8px;color:#fbbf24;border:1px solid #fbbf24;border-radius:99px;padding:0 4px}
+.bk{background:none;border:0;color:#cbd5e1;padding:0 0 8px}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:10px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--border);white-space:nowrap}
+.pill.w{border-color:#22c55e;color:#86efac}.pill.l{border-color:#ef4444;color:#fca5a5}.pill.o{border-color:var(--accent2);color:#fde68a}
+.lb{font-size:12px;color:#cbd5e1;margin:8px 0 6px;font-weight:600;letter-spacing:.4px}
+.gt{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:#f8fafc;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:6px;backdrop-filter:blur(8px)}
+.lr{display:grid;grid-template-columns:24px 32px minmax(0,1fr) 44px 52px 64px;gap:4px;align-items:center;padding:7px 8px;border-radius:10px;background:var(--card);margin-bottom:4px;font-size:13px}
+.lr.me{border:1px solid var(--accent1)}
+.av{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#1e293b}
+.pos{color:#86efac}.neg{color:#fca5a5}
+.ur{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;padding:8px;border-radius:10px;background:var(--card);margin-bottom:6px}
+.heroBadge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid var(--border)}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px;padding-bottom:2px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs .ch{flex:0 0 auto;padding:0 16px;height:40px;white-space:nowrap}
+.reel{width:72px;height:84px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;border-radius:14px;border:1px solid var(--border);background:rgba(15,23,42,.6)}
+.btn:disabled{opacity:.55;cursor:default}
+.blue{accent-color:#3b82f6}
+#splash{position:fixed;inset:0;z-index:100;background:#07080c;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));transition:opacity .4s}
+#splash.off{opacity:0;pointer-events:none}
+#splash img{width:100%;max-width:420px;border-radius:20px;box-shadow:0 0 40px rgba(245,158,11,.25)}
+#splash .by{margin-top:10px;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#f5b942;font-weight:700}
+#splash .ds{max-width:420px;margin:12px 0 18px;text-align:center;color:#cbd5e1;font-size:14px;line-height:1.55}
+#splash .btn{max-width:420px}
+.go,.stp{height:64px;font-size:22px;font-weight:900;letter-spacing:3px;color:#fff;border:0;border-radius:16px;position:relative;overflow:hidden;margin:0}
+.go{background:linear-gradient(#22c55e,#15803d);animation:pw 1.7s ease-in-out infinite;--pc:34,197,94}
+.stp{background:linear-gradient(#ef4444,#b91c1c);animation:pw 1.7s ease-in-out infinite;--pc:239,68,68}
+.go:disabled,.stp:disabled{animation:none;opacity:.35;filter:grayscale(.6)}
+.go::after,.stp::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 2.4s ease-in-out infinite}
+.go:disabled::after,.stp:disabled::after{display:none}
+@keyframes pw{0%,100%{box-shadow:0 0 0 0 rgba(var(--pc),.55),0 0 16px rgba(var(--pc),.45)}50%{box-shadow:0 0 0 9px rgba(var(--pc),0),0 0 32px rgba(var(--pc),.95)}}
+@keyframes sh{0%{left:-60%}55%,100%{left:130%}}
+.stp.big{width:100%;margin:0 0 8px}
+.tile{height:auto!important;padding:10px 12px;text-align:left;display:block}
+.tile .k{display:block}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:30px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 55%)}
+.cta{height:56px;font-size:16px;margin-bottom:0}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:8px;padding:0 12px}
+.sec>summary{padding:13px 0;font-weight:600;cursor:pointer;list-style:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"+";float:right;opacity:.7}
+.sec[open]>summary::after{content:"–"}
+.sec[open]>summary{border-bottom:1px solid var(--border);margin-bottom:10px}
+.sec .lb{margin-top:0}
+.sec>.cd{border:0;box-shadow:none;background:none;padding:0 0 10px}
+.sec>div:last-child{padding-bottom:10px}
+
+/* v3 : noir complet, bordures discrètes, cartes arrondies */
+:root{--bg:#000;--card:rgba(255,255,255,.03);--border:color-mix(in srgb,var(--accent1) 28%,rgba(255,255,255,.07))}
+html,body{background:#000}
+#hudGrid,#wm{display:none!important}
+#splash,#gateScr{background:#000}
+.cd,.sec,.ph,#gcard{border-radius:22px;box-shadow:none}
+.btn:not(.gh):not(.st){background:#08080b;border:1px solid color-mix(in srgb,var(--accent1) 45%,transparent);box-shadow:none;border-radius:16px}
+.btn.gh{border-color:var(--border)}
+.mt.t1,.mt.t2,.mt.t3,.mt.t4{background:#050507;border:1px solid var(--border);box-shadow:none;border-radius:26px}
+.mt::before{display:none}
+.mt .mi{background:rgba(255,255,255,.04);border-color:var(--border)}
+.mt .mc button{background:#08080b;border-color:var(--border)}
+.ch.sel{background:rgba(255,255,255,.06);border-color:var(--accent1);box-shadow:none}
+.pr.sel{background:rgba(255,255,255,.04);box-shadow:none}
+input,select,textarea{background:#050507!important}
+.go,.stp{animation-duration:3.4s}
+.go::after,.stp::after{display:none}
+@keyframes pw{0%,100%{box-shadow:0 0 0 0 rgba(var(--pc),.2),0 0 6px rgba(var(--pc),.18)}50%{box-shadow:0 0 0 3px rgba(var(--pc),0),0 0 10px rgba(var(--pc),.3)}}
+#sigSw{margin:6px 0 10px}
+#sigSw .ch{border-radius:999px;font-weight:800;letter-spacing:.3px}
+#sigSw .ch.sel{background:linear-gradient(90deg,var(--accent1),var(--accent2));border-color:transparent;color:#fff}
+details.hlp{margin:6px 0 0}
+details.hlp>summary{cursor:pointer;list-style:none;font-size:12px;color:#94a3b8}
+details.hlp>summary::-webkit-details-marker{display:none}
+details.hlp>p{margin:4px 0 0}
+
+/* v4 : look "AI Pulse" */
+:root{--bg:#06080f;--accent1:#3b82f6;--accent2:#8b5cf6;--glow:rgba(99,102,241,.35);--card:rgba(255,255,255,.04);--border:rgba(148,163,184,.17);--ok:#22c55e}
+html,body{background:#06080f}
+body{background:radial-gradient(120% 55% at 50% 0%,#0e1733 0%,#06080f 62%) no-repeat #06080f;background-attachment:fixed}
+#splash,#gateScr{background:#06080f}
+.cd,.sec,.ph,#gcard{border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--border)}
+.btn:not(.gh):not(.st){background:linear-gradient(90deg,#3b82f6,#8b5cf6);border:0;color:#fff;box-shadow:0 6px 22px rgba(99,102,241,.35);border-radius:16px}
+.btn.gh{background:rgba(255,255,255,.05)}
+.ch{border-radius:14px;background:rgba(255,255,255,.04)}
+.ch.sel{background:rgba(59,130,246,.16);border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6 inset}
+.ch:disabled{opacity:.4;border-style:dashed}
+#sigSw .ch.sel,#pSeg .ch.sel{background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-color:transparent;color:#fff;box-shadow:none}
+input,select,textarea{background:rgba(255,255,255,.04)!important;border-radius:14px}
+.topbar{margin-bottom:10px}
+.cdot{width:36px;height:36px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);flex:none}
+.cdot i{display:block;width:12px;height:12px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:blk 1.3s ease-in-out infinite}
+.cdot.on i{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation-name:blkG}
+@keyframes blk{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(239,68,68,0)}}
+@keyframes blkG{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+.balCard{border:1px solid var(--border);border-radius:22px;padding:10px;margin-bottom:12px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.balSeg .bm{height:auto;padding:9px 12px;text-align:left;border-radius:16px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.03)}
+.balSeg .bm b{font-size:17px}
+.balSeg .bm.sel{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.balBig{padding:14px 6px 6px}
+.bigv{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.mt.t1,.mt.t2,.mt.t3,.mt.t4{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:24px;min-height:150px}
+.mt.t1{background:linear-gradient(160deg,rgba(59,130,246,.22),rgba(139,92,246,.08))}
+.mt.t2{background:linear-gradient(160deg,rgba(34,197,94,.18),rgba(255,255,255,.02))}
+.sgtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}.sgtabs::-webkit-scrollbar{display:none}
+.sgtabs .ch{flex:0 0 auto;padding:0 14px;height:38px;white-space:nowrap;font-size:13px;font-weight:700}
+.sgtabs .ch.sel{background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-color:transparent;color:#fff;box-shadow:none}
+.pr.ex{border-color:rgba(245,158,11,.5)}
+.ttl{font-weight:800}.ttl.ok{color:#86efac}.ttl.no{color:#fbbf24}
+.mt.wide{grid-column:1/-1}
+.mt .mc button{border-radius:999px;background:rgba(255,255,255,.07)}
+.mt .mi{background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(139,92,246,.3));border:0}
+.cd.smart,.sigcard{border-color:rgba(34,197,94,.4);background:linear-gradient(160deg,rgba(34,197,94,.12),rgba(255,255,255,.02))}
+.sigcard .tc{margin-bottom:6px}
+.pr{border-radius:16px;background:rgba(255,255,255,.04)}
+.go{background:linear-gradient(#22c55e,#15803d)}
+.ringWrap{position:relative;width:230px;height:230px;margin:6px auto 12px}
+.rgIn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rgV{font-size:38px;font-weight:800;margin:2px 0}
+.dock{background:linear-gradient(to bottom,transparent,#06080f 55%)}
+</style></head>
+<body>
+<div id="splash"><img alt="iMi BMAX" src="/splash.jpg" onerror="this.style.display='none'"><div class="by">By MyziMind Oz</div>
+<div class="ds">iMi BMAX est ton assistant pour automatiser tes trades sur Pocket Option : tu choisis ta mise, ta paire et le sens, et il passe les ordres pour toi avec la martingale, en s'arrêtant au bon moment.</div>
+<button class="btn cta" id="spGo">Entrer</button></div>
+<div id="gateScr"><div class="ic" id="gtI">⏳</div><div class="v" id="gtT" style="font-size:22px"></div><p class="k" id="gtX" style="max-width:340px;margin:10px 0 0;line-height:1.55"></p><button class="btn" id="gtB">Actualiser</button><button class="btn gh" id="gtC" hidden>Contacter le mentor</button></div>
+<div id="ph">
+<div id="hudGrid"></div>
+<svg class="defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="bmaxChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+<linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--accent1)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient>
+<filter id="glw" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="imi" viewBox="0 0 280 85">
+  <rect x="6" y="10" width="268" height="64" rx="32" fill="rgba(15,23,42,.75)" stroke="url(#heroGrad)" stroke-width="2.5" filter="url(#glw)"/>
+  <circle cx="44" cy="42" r="10" fill="#fff" style="animation:pulseEye 3s infinite"/>
+  <circle cx="96" cy="42" r="10" fill="#fff" style="animation:pulseEye 3s infinite"/>
+  <line x1="54" y1="42" x2="86" y2="42" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="192" y="51" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-size="28" text-anchor="middle" fill="url(#bmaxChrome)" letter-spacing="1.5">iMi <tspan fill="url(#heroGrad)">BMAX</tspan></text>
+</symbol>
+</defs></svg>
+
+<!-- ARRIERE-PLAN DYNAMIQUE HERO BMAX & BIG HERO 6 -->
+<div id="wm"><svg viewBox="0 0 360 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- Halo énergétique central -->
+  <circle cx="180" cy="240" r="155" fill="none" stroke="url(#heroGrad)" stroke-width="1.5" stroke-dasharray="8 6" opacity=".55"/>
+  <circle cx="180" cy="240" r="125" fill="none" stroke="url(#heroGrad)" stroke-width="3" opacity=".35"/>
+  <!-- Silhouette Casque & Armure BMAX (Baymax) -->
+  <path d="M95 215 C95 135, 265 135, 265 215 C265 275, 235 305, 180 305 C125 305, 95 275, 95 215 Z" fill="rgba(255,255,255,.07)" stroke="url(#heroGrad)" stroke-width="3"/>
+  <!-- Visière & Yeux iconiques Baymax (•—•) -->
+  <rect x="115" y="192" width="130" height="44" rx="22" fill="rgba(10,15,28,.85)" stroke="url(#heroGrad)" stroke-width="2"/>
+  <circle cx="148" cy="214" r="11" fill="#ffffff" filter="url(#glw)"/>
+  <circle cx="212" cy="214" r="11" fill="#ffffff" filter="url(#glw)"/>
+  <line x1="159" y1="214" x2="201" y2="214" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Plastron Armure Hero + Puce d'accès -->
+  <path d="M70 345 Q180 305 290 345 L315 470 Q180 500 45 470 Z" fill="rgba(255,255,255,.05)" stroke="url(#heroGrad)" stroke-width="2.5"/>
+  <circle cx="222" cy="382" r="16" fill="rgba(255,255,255,.1)" stroke="url(#heroGrad)" stroke-width="2.5"/>
+  <rect x="215" y="378" width="14" height="8" rx="3" fill="#fff"/>
+  <!-- Icônes Crypto / Trading en orbite -->
+  <g font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#fff" font-size="13">
+    <circle cx="52" cy="120" r="24" fill="rgba(225,29,72,.25)" stroke="var(--accent1)" stroke-width="2"/><text x="52" y="125">BMAX</text>
+    <circle cx="308" cy="120" r="24" fill="rgba(245,158,11,.25)" stroke="var(--accent2)" stroke-width="2"/><text x="308" y="125">AI</text>
+    <circle cx="48" cy="310" r="22" fill="rgba(59,130,246,.2)" stroke="#60a5fa" stroke-width="1.5"/><text x="48" y="315">&#8383;</text>
+    <circle cx="312" cy="310" r="22" fill="rgba(16,185,129,.2)" stroke="#34d399" stroke-width="1.5"/><text x="312" y="315">TON</text>
+  </g>
+  <text x="180" y="525" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="15" fill="#e2e8f0" letter-spacing="3">iMi BMAX · HERO SYSTEM</text>
+</svg></div>
+
+<div class="tc topbar"><div style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 44 44" role="img" aria-label="iMi BMAX"><rect x="1" y="1" width="42" height="42" rx="13" fill="#0a0e1a" stroke="url(#heroGrad)" stroke-width="1.5"/><circle cx="14" cy="22" r="5" fill="#fff" style="animation:pulseEye 3s infinite"/><circle cx="30" cy="22" r="5" fill="#fff" style="animation:pulseEye 3s infinite"/><line x1="19" y1="22" x2="25" y2="22" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><div style="font-weight:800;font-size:17px;line-height:1.1">iMi <span class="gt">BMAX</span></div><div class="k" style="font-size:11px">mini app</div></div></div>
+<button id="connDot" class="cdot" title="Connexion" aria-label="Connexion et session"><i></i></button></div>
+
+<div id="ubar"><span id="uAv"></span><div><div class="un" id="uNm"></div><div class="k" id="uLv"></div></div><button id="nPill" hidden>📘 Notice</button></div>
+<div id="tabs"><button class="ch sel" id="tT">Trading</button><button class="ch" id="tX">Transactions</button><button class="ch" id="tP">Profil</button><button class="ch" id="tAd" hidden>Admin</button></div>
+<p id="err" class="k" style="color:#fca5a5;min-height:16px;margin:0 0 6px"></p>
+
+<div id="secBar" hidden><button class="ch" id="sbBack" style="height:36px;padding:0 14px">‹ Menu</button><div class="sbT"><span id="sbIc"></span><span id="sbTitle"></span></div></div>
+<div id="mnu" hidden>
+<div class="balCard"><div class="g2 balSeg"><button class="bm" id="bmD"><span class="k">Demo</span><b id="btD"></b></button><button class="bm" id="bmR"><span class="k">Réel</span><b id="btR"></b></button></div>
+<div class="balBig"><div class="k" id="btLbl"></div><div class="bigv" id="btV"></div><div class="k" id="btSub"></div></div></div>
+<div class="mgrid">
+<div class="mt t1" data-go="home"><div class="mi" id="mtTi"></div><div class="mn">Trading</div><div class="ms" id="mtTs"></div><div class="mc"><button data-go="cfg">Démarrer</button><button data-go="pairs">Paires</button></div></div>
+<div class="mt t2" data-go="sig"><div class="mi" id="mtGi"></div><div class="mn">Signaux</div><div class="ms" id="mtGs"></div><div class="mc"><button data-go="sig" data-k="trend">Tendance</button><button data-go="sig" data-k="zz">Zigzag</button><button data-go="sig" data-k="rb">Rebond</button><button data-go="sig" data-k="imp">Impulsion</button><button data-go="sig" data-k="me">Mes stats</button></div></div>
+<div class="mt t3" data-go="tx"><div class="mi" id="mtXi"></div><div class="mn">Transactions</div><div class="ms" id="mtXs"></div><div class="mc"><button data-go="tx" data-m="demo">Démo</button><button data-go="tx" data-m="real">Réel</button></div></div>
+<div class="mt t4" data-go="prof"><div class="mi" id="mtPi"></div><div class="mn">Profil</div><div class="ms" id="mtPs"></div><div class="mc"><button data-go="prof" data-p="A">Profil</button><button data-go="prof" data-p="B">Liens</button><button data-go="prof" data-p="C">Classement</button><button data-go="admin" id="mtAd" hidden>Admin</button></div></div>
+</div>
+<div id="sigMenu"></div>
+</div>
+<div id="home">
+<div class="g2" style="margin-bottom:8px">
+<button class="ch tile" id="mD"><span class="k">Compte démo</span><span class="v" id="hBd"></span></button>
+<button class="ch tile" id="mR"><span class="k">Compte réel</span><span class="v" id="hBr"></span></button></div>
+<p class="k" id="mN" style="margin:0 0 8px"></p>
+<div class="cd"><div class="g3"><div><div class="k">Trades</div><div class="v" id="hT"></div></div><div><div class="k">Victoires</div><div class="v" id="hW"></div></div><div><div class="k">Net</div><div class="v" id="hN"></div></div></div></div>
+<p class="k" id="hGate" style="color:#fbbf24;margin:0 0 8px" hidden></p>
+<button class="btn cta" id="goP">Commencer à trader</button>
+<p class="k" id="hLim" style="margin:8px 0 10px;text-align:center"></p>
+<div id="sigHome"></div>
+</div>
+
+<div id="acct" hidden><button class="bk" data-b="home">‹ Retour</button><div class="v" style="margin-bottom:8px">Compte Pocket Option</div>
+<div class="cd"><p class="k" id="aS" style="margin:0 0 8px"></p>
+<div class="k" style="margin-bottom:6px">1. Crée ton compte via notre lien de parrainage officiel :</div>
+<a class="lnk poL" target="_blank" rel="noopener noreferrer" style="margin-bottom:10px"><span><b>Créer mon compte Pocket Option</b><br><span class="k">Lien de parrainage requis pour l'affiliation</span></span>↗</a>
+<div class="k" style="margin-bottom:6px">2. Colle ta session Pocket Option. Dans ton navigateur : outils de développement, onglet Réseau, filtre WebSocket, puis copie le message qui commence par <b>42["auth"</b>. Il correspond au compte (démo ou réel) sur lequel tu es connecté. Aucun mot de passe n'est demandé.</div>
+<div id="connForm">
+<textarea id="poSsid" rows="4" autocomplete="off" spellcheck="false" placeholder='42["auth",{"session":"...","isDemo":1,"uid":123,"platform":2}]' style="width:100%;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,.55);color:#f8fafc;padding:10px;font:12px/1.4 ui-monospace,monospace"></textarea>
+<label class="tc" style="margin:10px 0 0;cursor:pointer;align-items:flex-start"><input id="poConsent" type="checkbox" style="width:auto;height:auto;margin-top:3px"><span class="k">J'ai lu la notice et je souhaite connecter mon compte. Ma session Pocket Option est conservée (chiffrée) par le bot pour passer les ordres, et je peux l'effacer avec « Se déconnecter ».</span></label>
+</div>
+<button class="btn" id="cn" style="margin:10px 0 0"></button></div>
+<details class="hlp"><summary>ℹ️ Renouvellement de session</summary><p class="k">Le robot surveille ton SSID et te prévient avant son expiration.</p></details></div>
+
+<div id="pairs" hidden style="padding-bottom:120px"><button class="bk" data-b="cfg">‹ Étape 1</button><div class="v" style="margin-bottom:2px">Étape 2 sur 2 · Paire et sens</div>
+<div class="seg" id="sigSw"><button class="ch" data-m="trend">Analyse tendance</button><button class="ch" data-m="zz">Analyse zigzag</button></div>
+<p class="k" style="margin:0 0 8px" id="pSum"></p>
+<div id="sigBox"></div>
+<div class="lb" style="margin-top:0">Nature de la paire</div>
+<div class="chips" id="pGrp" style="--c:4;margin-bottom:8px"></div>
+<div class="tc" style="margin:0 0 6px;gap:8px;align-items:center"><span class="k" id="pRefN" style="flex:1"></span><button class="ch" id="pRef" style="height:34px;font-size:12px;padding:0 10px;flex:none">↻ Actualiser les gains</button></div>
+<div class="tc" style="margin:0 0 8px;gap:8px;align-items:flex-start"><span class="k" id="pTrN" style="flex:1"></span><button class="ch" id="pAll" style="height:34px;font-size:12px;padding:0 10px;flex:none"></button></div>
+<div id="plist"></div>
+<div class="lb">Sens du trade</div>
+<div class="chips" style="--c:2"><button class="ch" id="dC">Haussier</button><button class="ch" id="dP">Baissier</button></div>
+<details class="hlp"><summary>ℹ️ Comment lire ce classement</summary><p class="k">Les paires les plus nettes sont en premier, mises à jour chaque minute. Signaux réservés aux paires avec un gain de 80 à 92 %. Indicatif seulement : ce n'est pas une garantie de gain. En touchant une paire, le sens se règle sur son signal ; tu peux le changer.</p></details>
+<div class="dock"><div class="g2"><button class="go" id="go">GO</button><button class="stp" id="stop2">STOP</button></div></div></div>
+
+<div id="cfg" hidden style="padding-bottom:110px"><button class="bk" data-b="home">‹ Retour</button><div class="v" style="margin-bottom:8px">Étape 1 sur 2 · Mise, gain et durée</div>
+<div class="cd"><div class="tc"><span class="k">Compte utilisé</span><span class="pill o" id="cM"></span></div></div>
+<div class="cd smart"><div class="lb" style="margin-top:0">Mise de départ (USD)</div><div class="chips" id="cB" style="--c:5"></div><p class="k" id="cLock" style="margin:6px 0 0"></p>
+<details class="hlp"><summary>ℹ️ Martingale</summary><p class="k">Après une perte, mise suivante = mise de départ + pertes de la série ÷ gain de la paire (environ ×2,1 à ×2,25). Un gain ramène à la mise de départ.</p></details>
+<div class="tc" style="margin-top:6px"><span class="k"><b>Mises</b> après 0, 1, 2, 3 pertes</span><b id="mgEx"></b></div></div>
+<div class="cd"><div class="lb" style="margin-top:0">Gain à atteindre (USD)</div><div class="chips" id="cG" style="--c:4"></div><p class="k" style="margin:6px 0 0">La séance s'arrête dès que ce gain est atteint.</p></div>
+<div class="cd" hidden><div class="lb" style="margin-top:0">Durée de chaque trade</div><div class="chips" id="cD" style="--c:4"></div></div>
+<div class="dock"><div class="k" id="cSum" style="text-align:center;margin-bottom:6px"></div><button class="btn cta" id="nx">Suivant : paire et sens ›</button></div></div>
+
+<div id="run" hidden><div class="ringWrap"><svg viewBox="0 0 220 220" width="230" height="230"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="110" cy="110" r="94" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="rgArc" cx="110" cy="110" r="94" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset .6s,stroke .4s"/></svg><div class="rgIn"><div class="k">Résultat de la séance</div><div class="rgV" id="rgV"></div><div class="k" id="rgS"></div></div></div>
+<div class="cd">
+<div class="tc" style="margin-bottom:8px"><span class="pill">Trade <b id="rK"></b></span><span class="pill o" id="rL"></span></div><div class="pill" id="rP" style="margin-bottom:8px"></div>
+<div class="g2"><div><div class="k">Prochaine mise</div><div class="v" id="rA"></div></div><div><div class="k" id="rBl"></div><div class="v" id="rB"></div></div></div></div>
+<div class="cd"><div class="k">Bénéfice de la séance</div><div class="v" style="font-size:26px" id="rN"></div><div class="bar" style="margin-top:8px"><div id="pb"></div></div><div class="k" id="rG" style="margin-top:4px"></div></div>
+<button class="stp big" id="stop">STOP</button><button class="btn gh" id="pz">Pause</button>
+<div id="gcard"><div class="tc"><span class="k"><b>Évolution de la séance</b></span><b id="gNet"></b></div><svg id="gsv" viewBox="0 0 320 150" width="100%" height="150" style="margin-top:6px"></svg></div>
+<p id="rS" class="k" style="color:#f5b942;margin:0 0 8px;min-height:16px"></p><div id="cards"></div>
+<p class="k" style="margin:0">Un trade déjà ouvert va jusqu'à son terme.</p></div>
+
+<div id="res" hidden><div class="cd"><div class="tc"><span class="k" id="eT"></span><span class="pill" id="eBd"></span></div>
+<div class="v" style="font-size:28px;margin:4px 0" id="eN"></div><div class="k" id="eP"></div><div class="k" id="eE" style="color:#86efac;margin-top:6px"></div>
+<div class="g2" style="margin-top:10px"><div class="cd" style="margin:0"><div class="k">Trades gagnés</div><div class="v" id="eW"></div></div><div class="cd" style="margin:0"><div class="k">Taux de victoire</div><div class="v" id="eR"></div></div></div>
+<div class="cd" style="margin:10px 0 0"><div class="k" id="eBl"></div><div class="v" id="eB"></div></div></div>
+<button class="btn" id="again">Commencer un nouveau trading</button><button class="btn gh" id="menu">Retour au menu</button></div>
+
+<div id="sig" hidden><div class="v" style="margin-bottom:6px">Signaux</div>
+<div class="sgtabs" id="sgTabs"></div>
+<p class="k" id="sgDesc" style="margin:0 0 8px;line-height:1.5"></p>
+<div id="sgList"></div>
+<div class="k" id="sgJrn" style="margin-top:8px"></div></div>
+
+<div id="sigGo" hidden style="padding-bottom:140px"><button class="bk" data-b="sig">‹ Signaux</button>
+<div class="cd smart"><div class="tc"><b id="sgName" style="font-size:17px"></b><span class="pill" id="sgDir"></span></div>
+<div class="k" id="sgKind" style="margin-top:4px"></div><div class="k" id="sgInfo" style="margin-top:2px"></div>
+<div class="ttl" id="sgTtl" style="margin-top:8px"></div></div>
+<div class="cd"><div class="tc"><span class="k">Compte utilisé</span><div class="chips" style="--c:2;width:60%"><button class="ch" id="sgMd" style="height:34px">Démo</button><button class="ch" id="sgMr" style="height:34px">Réel</button></div></div></div>
+<div class="cd smart"><div class="lb" style="margin-top:0">Mise de départ (USD)</div><div class="chips" id="sgB" style="--c:5"></div><p class="k" id="sgLock" style="margin:6px 0 0"></p>
+<div class="tc" style="margin-top:6px"><span class="k"><b>Mises</b> après 0, 1, 2, 3 pertes</span><b id="sgEx"></b></div></div>
+<div class="cd"><div class="lb" style="margin-top:0">Gain à atteindre (USD)</div><div class="chips" id="sgG" style="--c:4"></div><p class="k" style="margin:6px 0 0">La séance s'arrête dès que ce gain est atteint. Durée de chaque trade : 5 s.</p></div>
+<div class="dock"><div class="k" id="sgSum" style="text-align:center;margin-bottom:6px"></div><button class="go" id="sgLaunch" style="width:100%">LANCER</button></div></div>
+
+<div id="notice" hidden><button class="bk" data-b="home">‹ Retour</button><div class="v" style="margin-bottom:4px">Notice</div>
+<p class="k" style="margin:0 0 8px">Quelques repères pour trader sereinement, avec méthode et discipline.</p>
+<div class="cd" style="border-color:#3b82f6"><div class="k" style="line-height:1.65">
+• Les options binaires comportent un <b>risque de perte</b>, et la majorité des débutants perdent. Avec un gain de <b>80 à 92 %</b> selon la paire, il faut gagner plus de <b>52 à 56 %</b> de tes trades pour être à l'équilibre.<br>
+• La <b>martingale</b> augmente la mise après une perte pour rattraper la série. Elle ne change pas tes chances de gagner : garde toujours <b>une réserve</b> dans ton solde.<br>
+• Ne trade qu'avec un montant que tu peux <b>te permettre de perdre</b>. Commence par le <b>mode démo</b>.<br>
+• Pause et Stop limitent seulement le nombre de trades, ils ne changent pas tes chances.<br>
+• Les résultats passés ne garantissent rien. Cette application n'est <b>pas un conseil financier</b>.<br>
+• Ta session Pocket Option est conservée par le bot pour passer les ordres. Tu peux l'effacer avec <b>« Se déconnecter »</b>.<br>
+• Pocket Option n'autorise pas officiellement les bots : ton compte <b>peut être restreint</b>.<br>
+• Reste <b>discipliné</b>, suis ton plan et avance <b>pas à pas</b>.</div></div>
+<label class="tc" style="cursor:pointer;justify-content:flex-start;gap:10px;margin-top:4px"><input id="nAck" class="blue" type="checkbox" style="width:22px;height:22px;flex:none"><span>J'ai lu et compris la notice</span></label>
+<p class="k" id="nSt" style="margin:8px 0 0"></p></div>
+
+<div id="tx" hidden><div class="chips" style="--c:2;margin-bottom:8px"><button class="ch sel" id="xD" style="height:36px">Démo</button><button class="ch" id="xR" style="height:36px">Réel</button></div>
+<div class="cd" id="xToday"></div>
+<div class="lb">7 derniers jours</div><div class="cd" id="xDays"></div>
+<div class="lb">Bilan du mois</div><div class="cd" id="xMonth"></div>
+<p class="k" style="margin:6px 0 0">Les chiffres du jour <b>repartent de zéro à minuit</b> (heure de Kinshasa) et les <b>7 derniers jours</b> restent affichés. Un bilan du mois t'est envoyé par Telegram chaque <b>1er du mois</b>.</p></div>
+
+<div id="prof" hidden>
+<div class="chips" id="pSeg" style="--c:3;margin-bottom:8px"><button class="ch sel" data-p="A" style="height:38px">Profil</button><button class="ch" data-p="B" style="height:38px">Liens</button><button class="ch" data-p="C" style="height:38px">Classement</button></div>
+<div id="pgA"><div class="cd"><div style="display:flex;align-items:center;gap:12px"><span id="pAv"></span><div><div class="v" id="pN"></div><div class="k">Alias dans le classement : <b id="pA"></b></div></div></div>
+<label class="tc" style="margin-top:8px;cursor:pointer"><span class="k">Afficher ma photo dans le classement</span><input id="showPhoto" type="checkbox" style="width:auto;height:auto"></label></div>
+<div class="cd" id="vwBox" hidden><div class="k" id="vwInfo"></div><button class="btn" id="vwBtn" style="margin:6px 0 0"></button></div>
+<div class="cd"><label class="tc" style="cursor:pointer;gap:10px"><span class="k"><b>Alertes Telegram</b> : un message à chaque signal confirmé (20 max par jour).</span><input id="alToggle" class="blue" type="checkbox" style="width:22px;height:22px;flex:none"></label></div>
+<div class="lb">Mon niveau</div><div class="cd"><div class="k" id="pLv"></div></div>
+<div class="lb">Mes soldes Pocket Option</div>
+<div class="cd"><div class="tc"><span class="k">Solde démo</span><b id="pBd"></b></div><div id="sD"></div></div>
+<div class="cd"><div class="tc"><span class="k">Solde réel</span><b id="pBr"></b></div><div id="sR"></div><div class="k" id="pRn" style="margin-top:4px"></div></div></div>
+<div id="pgB" hidden>
+<div class="lb" style="margin-top:0">Pocket Option</div>
+<a class="lnk poL" target="_blank" rel="noopener noreferrer"><span><b>Lien d'inscription Pocket Option</b><br><span class="k">Inscrits vérifiés par le mentor via toi : <b id="rfPo">0</b></span></span>↗</a>
+<a class="lnk poC" target="_blank" rel="noopener noreferrer"><span><b>Mon cabinet Pocket Option</b><br><span class="k">Dépôts, retraits et historique</span></span>↗</a>
+<div class="lb">Parrainage de l'application</div>
+<div class="cd"><div class="k" id="rfInfo"></div>
+<div class="g2" style="margin-top:8px"><div><div class="k">Invités</div><div class="v" id="rfN">0</div></div><div><div class="k">Validés par le mentor</div><div class="v" id="rfV">0</div></div></div>
+<button class="btn" id="rfShare" style="margin:10px 0 0">Partager mon lien</button>
+<div class="tc" style="margin-top:8px"><span class="k"><b>Énergies</b> : <b id="rfEn">0</b> · 1 énergie = 1 trade en plus</span></div>
+<div class="g2" style="margin-top:6px"><input id="rfX" inputmode="numeric" placeholder="Nombre d'énergies"><button class="btn" id="rfBtn" style="margin:0">Échanger</button></div></div></div>
+<div id="pgC" hidden><div class="chips" style="--c:2;margin-bottom:8px"><button class="ch" id="lD" style="height:36px">Démo</button><button class="ch" id="lR" style="height:36px">Réel</button></div>
+<div class="lr k"><span></span><span></span><span>Alias</span><span>Trades</span><span>Victoire</span><span style="text-align:right">Profit</span></div><div id="lbl"></div>
+<p class="k" style="margin:6px 0 0"><b>Seuls les utilisateurs en bénéfice apparaissent</b> (les pertes ne sont pas affichées), avec un alias (seules les premières lettres du nom Telegram sont visibles), leur nombre de trades, leur taux de victoire et leur profit, jamais leurs soldes. Photo visible seulement si la personne l'a activé. Il faut 10 trades pour être classé.</p></div>
+</div>
+
+<div id="admin" hidden><button class="bk" data-b="prof">‹ Retour</button><div class="v" style="margin-bottom:8px">Panneau administrateur · iMi BMAX</div>
+<details class="sec" id="pdSec"><summary id="pdSum">Inscriptions à valider</summary><div id="pdList"><p class="k" style="margin:0">Aucune inscription en attente.</p></div></details>
+<details class="sec"><summary>Trading pour tout le monde</summary><div class="cd"><button class="btn" id="stSwitch"></button>
+<div class="g2"><div><div class="k" style="margin-bottom:4px">Ouverture (heure de Kinshasa)</div><input id="stOpen" type="time"></div><div><div class="k" style="margin-bottom:4px">Fermeture</div><input id="stClose" type="time"></div></div>
+<div class="k" style="margin:8px 0 4px">Trades par jour pour chaque élève (avant défis)</div><input id="stBase" inputmode="numeric">
+<div class="k" style="margin:8px 0 4px">Trades par jour pour les membres élite (sans défis)</div><input id="stElite" inputmode="numeric">
+<div class="k" style="margin:8px 0 4px">Message affiché si le trading est suspendu (facultatif)</div><input id="stNotice" maxlength="300">
+<p class="k" style="margin:6px 0">Ouverture et fermeture identiques : toujours ouvert. Un trade déjà ouvert va jusqu'à son terme.</p>
+<button class="btn" id="stSave" style="margin:0">Enregistrer</button></div></details>
+<details class="sec"><summary>Diagnostic de la tendance</summary><div class="cd"><div class="k" id="tdBox" style="line-height:1.6;word-break:break-word">Touche « Actualiser ».</div><button class="btn gh" id="tdBtn" style="margin:8px 0 0">Actualiser</button></div></details>
+<details class="sec"><summary>Équipe d'admins</summary><div class="cd"><div class="k" id="tmInfo"></div><div id="tmList"></div></div></details>
+<details class="sec"><summary>Membres élite, niveaux et admins</summary><div class="k" id="rdElite" style="margin-bottom:6px"></div><div id="rdList"></div></details>
+<details class="sec"><summary>Tous les inscrits</summary><div id="ulist"></div></details>
+<details class="sec"><summary>Groupes</summary><div class="cd"><div class="g2"><input id="gName" placeholder="Nom du groupe"><input id="gBase" placeholder="Mise max" inputmode="decimal"></div>
+<div class="g2" style="margin-top:6px"><input id="gTotal" placeholder="Trades max" inputmode="numeric"><input id="gK" placeholder="Doublements max" inputmode="numeric"></div>
+<label class="tc" style="margin-top:6px;cursor:pointer"><span class="k">Mode réel autorisé pour ce groupe</span><input id="gReal" type="checkbox" checked style="width:auto;height:auto"></label>
+<button class="btn" id="gSave" style="margin-top:8px">Enregistrer le groupe</button></div></details>
+</div>
+</div>
+
+<script>
+// === SYSTEME DE THEME DYNAMIQUE BIG HERO 6 (CHANGE SELON LES HEURES & ACTEURS) ===
+const HERO_THEMES = [
+  { name: "🛡️ BMAX Armor (Baymax)", bg: "#14050a", a1: "#e11d48", a2: "#f59e0b", glow: "rgba(225,29,72,.38)" },
+  { name: "🤖 Hiro Hamada (Microbots)", bg: "#090617", a1: "#6366f1", a2: "#a855f7", glow: "rgba(99,102,241,.38)" },
+  { name: "⚡ GoGo Tomago (Vitesse)", bg: "#120f04", a1: "#eab308", a2: "#f97316", glow: "rgba(234,179,8,.35)" },
+  { name: "🧪 Honey Lemon (Chimie)", bg: "#140613", a1: "#ec4899", a2: "#fbbf24", glow: "rgba(236,72,153,.35)" },
+  { name: "⚔️ Wasabi (Plasma Laser)", bg: "#04120c", a1: "#10b981", a2: "#06b6d4", glow: "rgba(16,185,129,.35)" },
+  { name: "🔥 Fredzilla (Kaiju Fire)", bg: "#070c18", a1: "#2563eb", a2: "#f97316", glow: "rgba(37,99,235,.38)" }
+];
+// Niveaux : le niveau (réglé par le mentor) donne un badge ; les couleurs de l'app, elles, changent toutes seules.
+const LEVEL_THEMES = [
+  null,
+  { name: "Niveau Bronze", bg: "#150c05", a1: "#cd7f32", a2: "#8c5a2b", glow: "rgba(205,127,50,.38)" },
+  { name: "Niveau Argent", bg: "#0b0f16", a1: "#cbd5e1", a2: "#64748b", glow: "rgba(203,213,225,.30)" },
+  { name: "Niveau Or", bg: "#161104", a1: "#facc15", a2: "#f59e0b", glow: "rgba(250,204,21,.38)" },
+  { name: "Niveau Diamant", bg: "#04111b", a1: "#22d3ee", a2: "#a78bfa", glow: "rgba(34,211,238,.40)" }
+];
+const LEVEL_NAMES = ["Débutant","Bronze","Argent","Or","Diamant"];
+let userLevel = 0;
+let themeOffset = 0;
+function applyHeroTheme() {
+  const r = document.documentElement.style;
+  r.setProperty('--accent1', '#3b82f6');
+  r.setProperty('--accent2', '#8b5cf6');
+  r.setProperty('--glow', 'rgba(99,102,241,.35)');
+}
+applyHeroTheme();
+
+const tg=window.Telegram&&Telegram.WebApp;
+(function(){const sp=document.getElementById('splash');const off=()=>{sp.classList.add('off');setTimeout(()=>sp.remove(),450);};document.getElementById('spGo').onclick=off;setTimeout(off,9000);})();if(tg){tg.ready();tg.expand();}
+const REF='https://u3.shortink.io/register?utm_campaign=873648&utm_source=affiliate&utm_medium=sr&a=SvDENKgyK8gU3U&al=1811306&ac=myzimindoza&cid=991602&code=MYZIMIND';
+const CAB='https://pocketoption.com/en/cabinet/';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=x=>(Math.round(x*100)/100).toFixed(2);
+const sg=x=>(x>0?'+':x<0?'-':'')+'$'+f2(Math.abs(x));
+const DL=d=>d==='call'?'Haussier':'Baissier';
+const cls=x=>x>0?'pos':x<0?'neg':'';
+const bal=x=>x==null?'–':'$'+f2(x);
+let S=null,view='home',wasRunning=false,lastPlaced=0,lbMode='demo',poll=null;
+const VIEWS=['mnu','home','acct','pairs','cfg','run','res','prof','admin','notice','tx','sig','sigGo'];
+const IC={g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><rect x="5" y="13" width="3" height="7" rx=".7"/><rect x="10.5" y="9.5" width="3" height="10.5" rx=".7"/><rect x="16" y="11.5" width="3" height="8.5" rx=".7"/><path d="M4 9.5l4-3.5 3 2.2 6.5-5"/><path d="M14.5 3h3v3"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H9.5L5 20.5V16.5H4.5A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="8.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="12" cy="10.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="10.5" r=".9" fill="currentColor"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-2.3-1.4-2.2 1.4-2-1.4-2 1.4-2.2-1.4-2.3 1.4v-16a1 1 0 0 1 1-1z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>',p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.2 8-6.2s6.8 2 8 6.2"/></svg>'};
+const SEC={home:'t',acct:'t',pairs:'t',cfg:'t',run:'t',res:'t',notice:'t',tx:'x',prof:'p',admin:'p',sig:'g',sigGo:'g'};
+const SECN={t:'Trading',g:'Signaux',x:'Transactions',p:'Profil'};
+let wasLocked=null,booted=false,MH=null;
+const isLocked=()=>!!S&&!S.pending&&!S.is_admin&&!(S.conn&&(S.conn.demo||S.conn.real));
+const isConn=()=>!!(S&&S.conn&&(S.conn.demo||S.conn.real));
+const show=v=>{if(isLocked()&&v!=='acct')v='acct';view=v;
+  $('secBar').hidden=(v==='mnu')||isLocked();if(SEC[v]){$('sbIc').innerHTML=IC[SEC[v]];$('sbTitle').textContent=SECN[SEC[v]];}
+  if(v==='mnu')loadMenuData();VIEWS.forEach(n=>{const e=$(n);if(e)e.hidden=n!==v;});
+  $('tT').classList.toggle('sel',['home','acct','pairs','cfg','run','res','notice'].includes(v));
+  $('tAd').classList.toggle('sel',v==='admin');$('tP').classList.toggle('sel',v==='prof');
+  $('tX').classList.toggle('sel',v==='tx');
+  if(v==='notice')renderNotice();if(v==='pairs'||v==='home'||v==='mnu'||v==='sig'||v==='sigGo')loadSignals();if(v==='sig')renderSigTab();if(v==='sigGo')renderSigGo();if(v==='tx'){hist=null;renderTx();}
+  if(v==='prof')renderProf();if(v==='admin')loadAdmin();if(v==='pairs'){renderPairs();refreshPay();}if(v==='acct')renderAcct();if(v==='cfg')renderCfg();
+  if(S)render();};
+const setErr=m=>{$('err').textContent=m||'';};
+async function api(path,method,body){
+  const opt={method:method||'GET',headers:{'X-Init-Data':tg?tg.initData:'','Content-Type':'application/json'}};
+  if(body!==undefined)opt.body=JSON.stringify(body);
+  try{
+    const r=await fetch(path,opt);let j={};
+    try{j=await r.json();}catch(e){}
+    if(!r.ok){
+      if(r.status===403&&path==='/api/state'){gate('⛔','Accès bloqué','Ton accès à l\'application a été bloqué par le mentor. Contacte-le en personne pour en savoir plus.','Actualiser');if(j.contact){$('gtC').hidden=false;$('gtC').onclick=()=>openTg(j.contact);}return null;}
+      setErr(j.error||('Erreur '+r.status));return null;}
+    setErr('');return j;
+  }catch(e){setErr('Connexion au serveur impossible.');return null;}
+}
+async function act(path,body){const j=await api(path,'POST',body||{});if(j&&j.uid!==undefined){S=j;render();}return j;}
+async function refresh(){const j=await api('/api/state');if(j){S=j;render();}return j;}
+
+const DURS=[5,15,30,60],BASES=[1,1.5,2,5,10],GOALS=[3,5,8,10];
+const MGS=(b,pay,n)=>{const p=pay/100;let L=0,o=[];for(let i=0;i<n;i++){let st=b;if(L>0)st=b>=5?Math.ceil((b+L/p)*100)/100:Math.round((L+b*(p+0.007))/p*100)/100;st=Math.max(1,st);o.push(st);L+=st;}return o;};
+function openTg(u){const url='https://t.me/'+String(u||'').replace('@','');if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');}
+function gate(ic,t,x,btn){$('gtC').hidden=true;$('gtI').textContent=ic;$('gtT').textContent=t;$('gtX').textContent=x;$('gtB').textContent=btn||'Actualiser';$('gateScr').classList.add('on');}
+function ungate(){$('gateScr').classList.remove('on');}
+$('gtB').onclick=()=>refresh();
+setInterval(()=>{if($('gateScr').classList.contains('on')&&!document.hidden)refresh();},6000);
+function askConfirm(msg,cb){if(tg&&tg.showConfirm)tg.showConfirm(msg,ok=>{if(ok)cb();});else if(confirm(msg))cb();}
+function chips(id,arr,cur,fn,fmt){
+  const el=$(id);el.innerHTML='';
+  arr.forEach(v=>{const b=document.createElement('button');b.className='ch'+(v===cur?' sel':'');
+    b.textContent=fmt?fmt(v):v;b.onclick=()=>fn(v);el.appendChild(b);});
+}
+const modeKey=()=>S.mode==='real'?'real':'demo';
+function spark(arr){
+  if(!arr||arr.length<2)return '';
+  const mn=Math.min(...arr),mx=Math.max(...arr),rg=(mx-mn)||1;
+  const pts=arr.map((v,i)=>(i*(300/(arr.length-1))).toFixed(1)+','+(40-((v-mn)/rg)*36-2).toFixed(1)).join(' ');
+  return '<svg viewBox="0 0 300 40" width="100%" height="40"><polyline fill="none" stroke="url(#heroGrad)" stroke-width="2" points="'+pts+'"/></svg>';
+}
+
+function render(){
+  if(!S)return;
+  if(S.pending){gate('⏳','Inscription en attente','Ton inscription doit d\'abord être validée par le mentor avant que tu puisses utiliser le robot. Tu seras prévenu sur Telegram dès que c\'est fait.','Actualiser');return;}
+  ungate();
+  const lk=isLocked();document.body.classList.toggle('lock',lk);
+  if(lk&&view!=='acct'){show('acct');return;}
+  if(!lk&&wasLocked&&view==='acct'){wasLocked=false;show('mnu');return;}
+  wasLocked=lk;
+  if(!booted){booted=true;if(view==='home'){show(isConn()?'mnu':'acct');return;}}
+  if(S.dur!==5&&!S.running&&!window._durFix){window._durFix=1;act('/api/config',{dur:5});}
+  $('connDot').classList.toggle('on',isConn());$('connDot').title=isConn()?'Compte connecté':'Non connecté : touche pour te connecter';
+  const lvl=(S.level&&S.level.n)||0;if(lvl!==userLevel){userLevel=lvl;applyHeroTheme();}
+  $('tAd').hidden=!S.is_admin||S.user_view;$('tAd').textContent='Admin'+(S.pending_count?' ('+S.pending_count+')':'');
+  $('uAv').innerHTML=avHtml('av');$('uNm').textContent=S.name||'';$('uLv').textContent='Niveau '+LEVEL_NAMES[userLevel];$('nPill').hidden=!!S.notice_ack;
+  const gateMsg=!S.validated?'Ton accès au trading attend la validation du mentor. En attendant, lis les cours.':(S.gate.ok?'':S.gate.reason);
+  $('hGate').textContent=gateMsg;$('hGate').hidden=!gateMsg;
+  $('hLim').textContent="Trades aujourd'hui : "+S.limit.used+'/'+S.limit.limit+(S.limit.credits?' · +'+S.limit.credits+' offerts':'')+(S.limit.unlimited_until?' · illimité jusqu\'à '+new Date(S.limit.unlimited_until*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'');
+  document.querySelectorAll('.poL').forEach(a=>a.href=REF);
+  document.querySelectorAll('.poC').forEach(a=>a.href=CAB);
+  if(view==='notice')renderNotice();
+  document.querySelectorAll('.poT').forEach(a=>a.textContent='Ouvrir Pocket Option');
+  $('hBd').textContent=bal(S.bal.demo);$('hBr').textContent=bal(S.bal.real);
+  $('mD').classList.toggle('sel',S.mode==='demo');$('mR').classList.toggle('sel',S.mode==='real');
+  $('mN').textContent=S.real_ok?'':'Mode réel verrouillé : il faut un compte connecté avec au moins $1 de solde réel et un groupe autorisé.';
+  const m=S.tr[modeKey()];
+  $('hT').textContent=m.w+m.l;$('hW').textContent=m.w;$('hN').textContent=sg(m.n);$('hN').className='v '+cls(m.n);
+  const connected=S.conn.demo||S.conn.real;
+  $('cn').textContent=connected?'Se déconnecter':'Connecter mon compte';
+  $('connForm').hidden=connected;
+  $('aS').textContent=connected?('Compte connecté'+(S.po_aff_id?' · ID '+S.po_aff_id:'')+(S.affiliate_verified?' · affiliation validée':' · en attente de validation par l\'admin')):'Compte non connecté.';
+  if(view==='cfg')renderCfg();
+  if(view==='run'||view==='res')renderRun();
+  if(view==='pairs')renderPairs();if(view==='cfg')renderCfg();
+  if(view==='mnu')renderMenu();
+  if(view==='sigGo')renderSigGo();
+  if(S.running&&view!=='run'){show('run');return;}
+  if(wasRunning&&!S.running&&view==='run'){showResult();}
+  wasRunning=S.running;
+}
+
+function renderAcct(){}
+async function loadMenuData(){const j=await api('/api/history');if(j){MH=j;if(view==='mnu')renderMenu();}}
+function renderMenu(){
+  if(!S)return;
+  $('mtTi').innerHTML=IC.t;$('mtGi').innerHTML=IC.g;$('mtXi').innerHTML=IC.x;$('mtPi').innerHTML=IC.p;
+  const real=S.mode==='real';
+  $('btD').textContent=bal(S.bal.demo);$('btR').textContent=bal(S.bal.real);
+  $('bmD').classList.toggle('sel',!real);$('bmR').classList.toggle('sel',real);
+  $('btLbl').textContent='Solde · Pocket Option · '+(real?'compte réel':'compte démo');
+  $('btV').textContent=bal(S.bal[S.mode]);
+  const m=S.tr[modeKey()];$('btSub').textContent=m.w+m.l?(m.w+m.l)+' trades · '+sg(m.n)+' net':'Pas encore de séance';
+  $('mtTs').textContent=bal(S.bal[S.mode])+' · '+(real?'compte réel':'compte démo');
+  const h=MH&&MH[S.mode]&&MH[S.mode].days&&MH[S.mode].days[0];
+  { const L=allLive(); $('mtGs').textContent=L.length?(L.length+' signal'+(L.length>1?'ux':'')+' en cours'):'Aucun signal pour l\'instant'; }
+  $('mtXs').textContent=h?(sg(h.net)+" aujourd'hui · "+h.trades+' trades'):'Résultats du jour';
+  $('mtPs').textContent=(S.name||'')+' · Niveau '+LEVEL_NAMES[userLevel];
+  $('mtAd').hidden=!S.is_admin||S.user_view;$('mtAd').textContent='Admin'+(S.pending_count?' ('+S.pending_count+')':'');
+}
+document.querySelectorAll('#mnu [data-go]').forEach(el=>{el.onclick=async e=>{
+  e.stopPropagation();const g=el.dataset.go;
+  if(el.dataset.m)await act('/api/config',{mode:el.dataset.m});
+  if(el.dataset.p)profTab=el.dataset.p;
+  if(el.dataset.k)sgKind=el.dataset.k;
+  if(g==='cfg'){$('goP').onclick();return;}
+  show(g);};});
+$('sbBack').onclick=()=>{if(S&&S.running)return;show('mnu');};
+async function refreshPay(){
+  $('pRef').disabled=true;$('pRef').textContent='Actualisation…';
+  const j=await api('/api/pairs/refresh','POST',{});
+  $('pRef').disabled=false;$('pRef').textContent='↻ Actualiser les gains';
+  if(j){S.pairs=j.pairs;
+    $('pRefN').textContent=j.known?('Gains lus sur Pocket Option : '+j.known+' paires · '+ago(j.updated)):'Gains non reçus de Pocket Option : valeurs de départ.';
+    if(view==='pairs')renderPairs();}
+}
+$('pRef').onclick=refreshPay;
+const GROUPS=[['best','Meilleures'],['dev','Devises'],['cry','Crypto & matières'],['act','Actions']];
+let pgSel=null,showAllPairs=false,snap={t:0,any:false,sc:{}};
+const tOf=p=>sigMode==='zz'?(p.zz||{}):(p.trend||{});
+const tScore=p=>{if(p.band===false)return -1;const t=tOf(p);return (t.d==='up'||t.d==='down')?Math.max(t.s||0,1):-1;};
+function takeSnap(){
+  const any=S.pairs.some(p=>!p.hide&&tScore(p)>=0),now=Date.now();
+  if(!snap.t||now-snap.t>60000||(any&&!snap.any)){snap={t:now,any:any,sc:{}};S.pairs.forEach((p,i)=>{snap.sc[i]=tScore(p);});}
+}
+function listFor(g){
+  let it=S.pairs.map((p,i)=>({p,i})).filter(x=>!x.p.hide&&(g==='best'||x.p.g===g));
+  if(snap.any){
+    if(!showAllPairs)it=it.filter(x=>(snap.sc[x.i]==null?-1:snap.sc[x.i])>=0);
+    it.sort((a,b)=>(snap.sc[b.i]==null?-1:snap.sc[b.i])-(snap.sc[a.i]==null?-1:snap.sc[a.i])||a.i-b.i);
+    if(g==='best'&&!showAllPairs)it=it.slice(0,10);
+  }
+  return it;
+}
+function renderPairs(){
+  if(!S||!S.pairs)return;
+  const cur=S.pairs[S.p];
+  if(cur&&cur.hide){const k=S.pairs.findIndex(p=>!p.hide&&p.g===cur.g);if(k>=0){act('/api/config',{pair:k});return;}}
+  takeSnap();
+  if(!snap.any&&pgSel==='best')pgSel=null;
+  if(!pgSel)pgSel=snap.any?'best':((cur&&cur.g)||'dev');
+  const gb=$('pGrp');gb.innerHTML='';
+  GROUPS.forEach(g=>{if(g[0]==='best'&&!snap.any)return;const n=listFor(g[0]).length;
+    const b=document.createElement('button');b.className='ch'+(pgSel===g[0]?' sel':'');b.style.fontSize='13px';b.textContent=g[1]+' · '+n;b.onclick=()=>{pgSel=g[0];renderPairs();};gb.appendChild(b);});
+  gb.style.setProperty('--c',snap.any?4:3);
+  const nTrend=S.pairs.filter(p=>!p.hide&&tScore(p)>=0).length;
+  $('pTrN').textContent=snap.any?(nTrend+' paire(s) avec '+(sigMode==='zz'?'un zigzag net':'une tendance nette')+' en ce moment.'):'Analyse des tendances en cours ou indisponible : toutes les paires sont affichées.';
+  $('pAll').hidden=!snap.any;$('pAll').textContent=showAllPairs?'Masquer les paires sans tendance':'Afficher aussi les autres';
+  const box=$('plist');box.innerHTML='';
+  const L=listFor(pgSel);
+  if(!L.length)box.innerHTML='<p class="k" style="margin:8px 0">Aucune paire avec une tendance nette dans cette nature pour l\'instant. Touche « Afficher aussi les autres » ou reviens dans une minute.</p>';
+  L.forEach((x,rank)=>{
+    const p=x.p,i=x.i,ps=S.pstats[p.n],ok=p.verified||!!ps;
+    const b=document.createElement('button');b.className='pr'+(i===S.p?' sel':'');
+    const tr=tOf(p);if(!tr.d)tr.d='none';
+    const nt=(tr.tf||[]).filter(x=>x===tr.d).length,dur=tr.tf?' · '+nt+'/3 durées':'',ex=tr.ext?' · ⚠ étendu':'';
+    const zzm=sigMode==='zz',lg=legsTxt(tr.legs);
+    const tb=p.band===false?'<span class="tr">Gain hors 80 à 92 % : pas de signal</span>':tr.d==='up'?'<span class="tr up">▲ '+(zzm?'Zigzag '+lg:'Haussière'+dur)+' · force '+tr.s+' %'+ex+' → Haussier</span>':tr.d==='down'?'<span class="tr down">▼ '+(zzm?'Zigzag '+lg:'Baissière'+dur)+' · force '+tr.s+' %'+ex+' → Baissier</span>':tr.d==='flat'?'<span class="tr">◆ '+(zzm?'Pas de zigzag net':'Pas de tendance nette')+'</span>':tr.d==='wait'?'<span class="tr">Analyse en cours…</span>':'<span class="tr">Analyse indisponible</span>';
+    const top=snap.any&&rank===0&&(snap.sc[i]==null?-1:snap.sc[i])>=40?'<span class="pill w" style="margin-right:6px">N°1</span>':'';
+    b.innerHTML='<div class="tc"><b>'+top+esc(p.n)+'</b><span class="pill'+(ok?' w':'')+'">'+(ok?'vérifiée':'non vérifiée')+'</span></div><div class="k">Gain '+p.pay+' % · martingale à '+p.pay+' %'+(ps?' · '+ps.w+'V / '+ps.l+'D · '+sg(ps.n):'')+'</div><div style="margin-top:3px">'+tb+'</div>';
+    b.onclick=async()=>{const d=tr.d==='up'?'call':tr.d==='down'?'put':null;await act('/api/config',d?{pair:i,dir:d}:{pair:i});renderPairs();};
+    box.appendChild(b);
+  });
+  $('dC').classList.toggle('sel',S.dir==='call');$('dP').classList.toggle('sel',S.dir==='put');
+  $('pSum').textContent=cur.n+' · '+DL(S.dir)+' · $'+f2(S.base)+' · objectif $'+f2(S.goal);
+  $('go').disabled=!!S.running;$('stop2').disabled=!S.running;
+}
+$('pAll').onclick=()=>{showAllPairs=!showAllPairs;renderPairs();};
+let SIG={live:[],recent:[],stats:null,zz:null};
+let sigMode='trend';try{sigMode=localStorage.getItem('sigMode')==='zz'?'zz':'trend';}catch(e){}
+async function loadSignals(){const j=await api('/api/signals');if(!j)return;SIG=j;SIG._t=Date.now()/1000;renderSignals();}
+function ageS(sec){return sec<60?sec+' s':Math.round(sec/60)+' min';}
+function ago(ts){const m=Math.max(0,Math.round((Date.now()/1000-ts)/60));return m<1?'à l\'instant':'il y a '+m+' min';}
+function sigBlock(){return sigMode==='zz'?(SIG.zz||{live:[],recent:[],stats:null}):SIG;}
+function legsTxt(l){return (l||[]).map(x=>x==='up'?'▲':'▼').join(' ');}
+function setSigMode(m){sigMode=m;try{localStorage.setItem('sigMode',m);}catch(e){}snap={t:0,any:false,sc:{}};pgSel=null;renderSignals();if(view==='pairs')renderPairs();}
+async function pickSignal(i,d){await act('/api/config',{pair:i,dir:d==='up'?'call':'put'});if(view==='pairs')renderPairs();}
+function renderSignals(){
+  if(!S||!S.pairs)return;
+  const B=sigBlock(),live=B.live||[],zz=sigMode==='zz',band=SIG.pay_band||[80,92];
+  let h='<div class="cd">';
+  h+='<div class="tc"><b>Signaux '+(zz?'zigzag':'tendance')+'</b><span class="k">gain '+band[0]+' à '+band[1]+' %</span></div>';
+  h+=live.length?live.map(g=>'<button class="pr sg" data-i="'+g.i+'" data-d="'+g.d+'"><div class="tc"><b>'+(g.d==='up'?'▲ ':'▼ ')+esc(g.name)+'</b><span class="pill '+(g.d==='up'?'w':'l')+'">'+(g.d==='up'?'Haussier':'Baissier')+' · '+g.s+' %</span></div><div class="k">'+(zz?'Zigzag '+legsTxt(g.legs)+' · depuis '+ageS(g.age):'3 durées alignées · depuis '+ageS(g.age))+'</div></button>').join(''):'<p class="k" style="margin:6px 0 0">'+(zz?'Aucun zigzag net pour l\'instant.':'Aucun signal net pour l\'instant.')+'</p>';
+  const st=B.stats;
+  h+='<div class="k" style="margin-top:8px">'+(st&&st.judged?'<b>Journal '+st.days+' j</b> : '+st.rate+' % dans le sens annoncé après 1 min ('+st.judged+' jugés, hasard ≈ 50 %).':'<b>Journal</b> : pas encore de signal jugé.')+'</div>';
+  const rec=(B.recent||[]).slice(0,4);
+  if(rec.length)h+='<div class="k" style="margin-top:6px">'+rec.map(r=>(r.hit===1?'✓':r.hit===0?'✗':'…')+' '+esc(r.name)+' '+(r.d==='up'?'▲':'▼')+' '+ago(r.ts)).join(' · ')+'</div>';
+  h+='</div>';
+  $('sigBox').innerHTML=h;
+  $('sigBox').querySelectorAll('.sg').forEach(b=>b.onclick=()=>pickSignal(+b.dataset.i,b.dataset.d));
+  document.querySelectorAll('#sigSw [data-m]').forEach(b=>{b.classList.toggle('sel',b.dataset.m===sigMode);b.onclick=()=>setSigMode(b.dataset.m);});
+  renderMenuSignals();if(view==='sig')renderSigTab();
+  ['sigHome'].forEach(id=>{const hb=$(id);hb.innerHTML='';
+    live.slice(0,2).forEach(g=>{const b=document.createElement('button');b.className='ch tile';b.style.cssText='width:100%;margin-bottom:8px';
+      b.innerHTML='<b>'+(zz?'Zigzag : ':'Signal : ')+(g.d==='up'?'▲ ':'▼ ')+esc(g.name)+'</b><span class="k">'+(g.d==='up'?'Haussier':'Baissier')+' · '+g.s+' %'+(zz?' · '+legsTxt(g.legs):'')+'</span>';
+      b.onclick=async()=>{await pickSignal(g.i,g.d);show('cfg');};hb.appendChild(b);});});
+}
+setInterval(()=>{if((view==='pairs'||view==='home'||view==='mnu')&&!document.hidden)loadSignals();},5000);
+setInterval(()=>{if((view==='sig'||view==='sigGo')&&!document.hidden)loadSignals();},3000);
+$('alToggle').onchange=e=>act('/api/config',{alerts:e.target.checked});
+function renderCfg(){
+  if(!S||!S.pairs)return;
+  const p=S.pairs[S.p];
+  $('cM').textContent=S.mode==='real'?'RÉEL':'DÉMO';
+  chips('cB',BASES,S.base,v=>act('/api/config',{base:v}),v=>'$'+v);
+  const locked=(S.bal.real||0)<1000,bs=$('cB').children;
+  BASES.forEach((v,i)=>{if(v>=10&&locked&&bs[i]){bs[i].disabled=true;bs[i].style.opacity='.45';bs[i].textContent='$'+v+' 🔒';}});
+  $('cLock').textContent=locked?'La mise de $10 se débloque quand ton solde réel atteint $1000.':'';
+  chips('cG',GOALS,S.goal,v=>act('/api/config',{goal:v}),v=>'$'+v);
+  chips('cD',DURS,S.dur,v=>act('/api/config',{dur:v}),v=>v+' s');
+  $('cSum').textContent='$'+f2(S.base)+' · objectif $'+f2(S.goal);
+  $('mgEx').textContent=MGS(S.base,p.pay,4).map(v=>'$'+f2(v)).join(' → ');
+}
+function renderRun(){
+  const m=modeKey();
+  $('rK').textContent=S.placed;
+  $('rL').textContent=S.paused?'En pause':S.pause_req?'Pause demandée':S.stopped?'Arrêt demandé':S.running?'En cours':'Terminé';
+  $('rP').textContent=S.pairs[S.p].n+' · '+DL(S.dir);
+  $('rA').textContent='$'+f2(S.next);
+  $('rBl').textContent='Solde '+(m==='real'?'réel':'démo');$('rB').textContent=bal(S.bal[m]);
+  $('rN').textContent=sg(S.net);$('rN').className='v '+cls(S.net);$('rN').style.fontSize='26px';
+  const gp=Math.max(0,Math.min(100,100*S.net/(S.goal||1)));$('pb').style.width=gp+'%';$('rG').textContent='Objectif $'+f2(S.goal)+' · '+Math.round(gp)+' %';
+  $('pz').textContent=S.paused?'Reprendre':S.pause_req?'Annuler la pause':'Pause';
+  $('rS').textContent=S.err||S.end_reason||'';
+  {const gp2=Math.max(0,Math.min(1,S.net/(S.goal||1))),arc=$('rgArc');arc.style.strokeDashoffset=(590.6*(1-gp2)).toFixed(1);arc.style.stroke=S.net<0?'#ef4444':'#22c55e';$('rgV').textContent=sg(S.net);$('rgV').className='rgV '+cls(S.net);$('rgS').textContent='trade '+S.placed+' · objectif $'+f2(S.goal);}
+  drawChart();
+  const now=Date.now()/1000;
+  const sl=[];let cur=null;
+  S.trades.forEach(t=>{if(!cur||cur.closed){cur={steps:[],net:0,closed:false,open:false};sl.push(cur);}
+    cur.steps.push(t);if(t.st==='open')cur.open=true;else{cur.net+=t.pnl;if(t.st==='win')cur.closed=true;}});
+  $('cards').innerHTML=sl.map((g,gi)=>{
+    const head=g.closed?'Clôturé en bénéfice':g.open&&g.steps.length===1&&g.net===0?'En cours':'En cours · pertes à récupérer';
+    const bd=g.closed?'w':(g.net<0?'l':'o');
+    const steps=g.steps.map((t,k)=>{const open=t.st==='open';const left=open?Math.max(0,Math.ceil(t.end-now)):0;
+      return '<div class="stp2"><span>Étape '+(k+1)+' · <b>$'+f2(t.stake)+'</b></span><span class="pill '+(t.st==='win'?'w':t.st==='loss'?'l':'o')+'">'+(open?'ouvert '+left+'s':t.st==='win'?'gagné '+sg(t.pnl):t.st==='draw'?'égalité':'perdu '+sg(t.pnl))+'</span></div>';}).join('');
+    return '<div class="cd sr"><div class="tc"><span class="k"><b>SÉRIE '+(gi+1)+'</b></span><span class="pill '+bd+'">'+(g.open&&!g.closed&&g.net===0?'…':sg(g.net))+'</span></div><div style="font-weight:700;margin-top:2px">'+head+'</div>'+steps+'</div>';
+  }).reverse().join('');
+}
+function showResult(){
+  const m=modeKey();const w=S.trades.filter(t=>t.st==='win').length,n=S.trades.filter(t=>t.st!=='open').length;
+  $('eT').textContent='Séance terminée · '+(m==='real'?'Réel':'Démo');
+  $('eBd').textContent=S.mode==='real'?'RÉEL':'DÉMO';
+  $('eN').textContent=sg(S.net);$('eN').className='v '+cls(S.net);
+  $('eP').textContent=S.pairs[S.p].n+' · '+DL(S.dir);$('eE').textContent=S.err?('Séance arrêtée : '+S.err):(S.end_reason||'');$('eE').style.color=S.err?'#fca5a5':'#86efac';$('eE').style.fontWeight='700';
+  $('eW').textContent=w+'/'+n;$('eR').textContent=n?f2(100*w/n)+' %':'–';
+  $('eBl').textContent='Solde '+(m==='real'?'réel':'démo');$('eB').textContent=bal(S.bal[m]);
+  show('res');
+}
+let profTab='A';
+function renderProf(){
+  if(!S)return;
+  $('alToggle').checked=!!S.alerts;
+  ['A','B','C'].forEach(k=>{$('pg'+k).hidden=k!==profTab;});
+  document.querySelectorAll('#pSeg .ch').forEach(b=>b.classList.toggle('sel',b.dataset.p===profTab));
+  $('pAv').innerHTML=avHtml('av big');$('pN').textContent=S.name;$('pA').textContent=S.alias;$('showPhoto').checked=!!S.show_photo;
+  $('pBd').textContent=bal(S.bal.demo);$('pBr').textContent=bal(S.bal.real);
+  $('sD').innerHTML=spark(S.hist.demo);$('sR').innerHTML=spark(S.hist.real);
+  $('vwBox').hidden=!S.is_admin;
+  $('vwInfo').textContent=S.user_view?'Mode utilisateur : tu vois l\'app comme un élève (limite du jour, défis).':'Mode mentor : tu as la limite élite et le panneau Admin.';
+  $('vwBtn').textContent=S.user_view?'Revenir en mode mentor':'Passer en mode utilisateur';
+  $('pLv').textContent='Niveau '+LEVEL_NAMES[userLevel]+(userLevel>0?' : les couleurs de l\'app suivent ton niveau.':'')+' (réglé par le mentor).';
+  const R=S.ref||{};
+  $('rfInfo').innerHTML='Invite un ami avec ton lien. Quand le mentor le valide, tu reçois <b>'+(R.per_referral||5)+' énergies</b>, échangeables contre des trades en plus.';
+  $('rfShare').hidden=!R.link;$('rfN').textContent=R.referred||0;$('rfV').textContent=R.validated||0;$('rfPo').textContent=R.pocket_verified||0;
+  $('rfEn').textContent=R.energy||0;
+  $('pRn').textContent=S.real_ok?'':'Mode réel verrouillé pour ce compte.';
+  $('lD').classList.toggle('sel',lbMode==='demo');$('lR').classList.toggle('sel',lbMode==='real');
+  const rows=S.lb[lbMode];
+  const me=S.me[lbMode];
+  let h=rows.map(r=>lrow(r)).join('');
+  if(!rows.some(r=>r.me))h+='<div class="k" style="margin:6px 0 2px">Ta position ('+me.t+'/'+S.min_trades+' trades pour être classé)</div>'+lrow(me);
+  $('lbl').innerHTML=h||'<div class="k">Aucun utilisateur classé pour le moment.</div>';
+}
+function lvBadge(n){n=n||0;if(n<1)return '';const t=LEVEL_THEMES[n];return '<span title="'+LEVEL_NAMES[n]+'" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:linear-gradient(135deg,'+t.a1+','+t.a2+');box-shadow:0 0 6px '+t.glow+'"></span>';}
+function lrow(r){
+  return '<div class="lr'+(r.me?' me':'')+'"><span>'+(r.rank||'–')+'</span>'+(/^https:\/\//.test(r.photo||'')?'<img class="av" src="'+esc(r.photo)+'">':'<span></span>')+'<span>'+lvBadge(r.lv)+esc(r.a)+'</span><span>'+r.t+'</span><span>'+f2(r.r)+'%</span><span class="'+cls(r.p)+'" style="text-align:right">'+sg(r.p)+'</span></div>';
+}
+
+async function loadTrendDiag(){
+  const j=await api('/api/admin/trend');if(!j)return;
+  $('tdBox').textContent='Paires suivies : '+j.subscribed+'/'+j.codes+' · Connexion qui écoute : '+(j.owner?'oui':'non')+' · Évènements reçus : '+j.events+' '+JSON.stringify(j.by||{})+' · Prix lus : '+j.received+' · Paires avec des prix : '+j.tracked+' · Gains lus : '+((j.payouts&&j.payouts.known)||0)+' · Dernier évènement : '+(j.last_raw||'aucun')+(j.assets_raw?' · Actifs : '+j.assets_raw:'');
+}
+$('tdBtn').onclick=loadTrendDiag;
+async function loadAdmin(){
+  const j=await api('/api/admin/users');if(!j)return;
+  const pend=j.users.filter(u=>!u.approved&&!u.admin&&!u.blocked);
+  $('pdSum').textContent='Inscriptions à valider'+(pend.length?' ('+pend.length+')':'');
+  if(pend.length)$('pdSec').open=true;
+  $('pdList').innerHTML=pend.length?'':'<p class="k" style="margin:0">Aucune inscription en attente.</p>';
+  pend.forEach(u=>{
+    const d=document.createElement('div');d.className='ur';
+    d.innerHTML='<div><b>'+esc(u.name||u.uid)+'</b><div class="k">'+(u.username?'@'+esc(u.username)+' · ':'')+'ID '+u.uid+'</div></div>';
+    const ok=document.createElement('button');ok.className='ch sel';ok.style.height='34px';ok.textContent='Valider';
+    ok.onclick=async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'approve'});loadAdmin();refresh();};
+    const no=document.createElement('button');no.className='ch dg';no.style.height='34px';no.textContent='Refuser';
+    no.onclick=()=>askConfirm('Refuser et supprimer '+(u.name||u.uid)+' ?',async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'delete'});loadAdmin();refresh();});
+    d.appendChild(ok);d.appendChild(no);$('pdList').appendChild(d);
+  });
+  $('ulist').innerHTML='';
+  j.users.forEach(u=>{
+    const d=document.createElement('div');d.className='ur';
+    d.innerHTML='<div><b>'+esc(u.name||u.uid)+'</b><div class="k">'+(u.username?'@'+esc(u.username)+' · ':'')+'ID '+u.uid+' · PO '+esc(u.po_aff_id)+(u.running?' · en cours':'')+'</div></div>';
+    const bAff=document.createElement('button');bAff.className='ch';bAff.style.height='34px';bAff.textContent=u.affiliate_verified?'Affilié':'Valider';
+    bAff.onclick=async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'affiliate',value:!u.affiliate_verified});loadAdmin();};
+    const bBl=document.createElement('button');bBl.className='ch';bBl.style.height='34px';bBl.textContent=u.blocked?'Débloquer':'Bloquer';
+    bBl.onclick=async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'block',value:!u.blocked});loadAdmin();};
+    const sel=document.createElement('select');sel.style.height='34px';sel.style.width='auto';
+    j.groups.forEach(g=>{const o=document.createElement('option');o.value=g.name;o.textContent=g.name;if(g.name===u.group)o.selected=true;sel.appendChild(o);});
+    sel.onchange=async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'group',value:sel.value});loadAdmin();};
+    d.appendChild(bAff);d.appendChild(bBl);d.appendChild(sel);
+    if(!u.admin){const bDel=document.createElement('button');bDel.className='ch dg';bDel.style.height='34px';bDel.textContent='Supprimer';
+      bDel.onclick=()=>askConfirm('Supprimer définitivement '+(u.name||u.uid)+' et ses données ?',async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'delete'});loadAdmin();});
+      d.appendChild(bDel);}
+    $('ulist').appendChild(d);
+  });
+  renderSettings();loadReaders();loadTeam();
+}
+const minToStr=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const strToMin=t=>{if(!t)return 0;const p=t.split(':').map(Number);return p[0]*60+p[1];};
+function renderSettings(){
+  if(!S)return;const st=S.settings;
+  $('stSwitch').textContent=st.trading_enabled?'Trading ouvert : appuie pour TOUT SUSPENDRE':'Trading SUSPENDU : appuie pour rouvrir';
+  $('stSwitch').className='btn'+(st.trading_enabled?' st':'');
+  $('stOpen').value=st.open;$('stClose').value=st.close;$('stBase').value=st.base_daily;$('stElite').value=st.elite_daily;$('stNotice').value=st.notice||'';
+}
+async function loadTeam(){
+  const j=await api('/api/admin/team');if(!j)return;
+  $('tmInfo').textContent=S.is_owner?('Admins ajoutés : '+j.team.length+'/'+j.max+'. Ils gèrent les élèves, mais pas les autres admins.'):'Les admins ajoutés par le propriétaire.';
+  const box=$('tmList');box.innerHTML='';
+  j.team.forEach(m=>{
+    const d=document.createElement('div');d.className='ur';d.style.gridTemplateColumns='minmax(0,1fr)';
+    const nm=document.createElement('b');nm.textContent=m.name||m.uid;
+    const st=document.createElement('div');st.className='k';
+    st.textContent=m.trades+' trades ('+m.wins+' gagnés) · '+m.referrals+' filleuls validés · énergies '+m.energy+' · trades offerts restants '+m.credits;
+    const bx=document.createElement('div');bx.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:6px';
+    const bR=document.createElement('button');bR.className='ch';bR.style.height='34px';bR.textContent='Offrir des trades';
+    bR.onclick=async()=>{const n=parseInt(prompt('Combien de trades offrir à '+(m.name||m.uid)+' ? (1 à 100)')||'0',10);if(n>0){const r=await api('/api/admin/user','POST',{uid:m.uid,action:'reward',value:n});if(r){setErr(n+' trades offerts.');loadTeam();}}};
+    bx.appendChild(bR);
+    if(S.is_owner){const bD=document.createElement('button');bD.className='ch';bD.style.height='34px';bD.textContent='Remettre utilisateur';
+      bD.onclick=async()=>{if(confirm('Retirer l\'accès admin à '+(m.name||m.uid)+' ?')){const r=await api('/api/admin/user','POST',{uid:m.uid,action:'subadmin',value:false});if(r){loadTeam();loadReaders();}}};
+      bx.appendChild(bD);}
+    d.appendChild(nm);d.appendChild(st);d.appendChild(bx);box.appendChild(d);
+  });
+  if(!j.team.length){box.innerHTML='<div class="k">Aucun admin ajouté. Utilise le bouton « Admin » dans la liste ci-dessous.</div>';}
+}
+async function loadReaders(){
+  const j=await api('/api/admin/reading');if(!j)return;
+  $('rdElite').textContent='Membres élite : '+j.elite_count+'/'+j.elite_max+' (limite fixe, pas de défis).';
+  const box=$('rdList');box.innerHTML='';
+  if(!j.readers.length){box.innerHTML='<div class="k">Aucun inscrit pour le moment.</div>';return;}
+  j.readers.forEach(u=>{
+    const d=document.createElement('div');d.className='ur';d.style.gridTemplateColumns='minmax(0,1fr)';
+    const info=document.createElement('div');
+    const nm=document.createElement('b');nm.textContent=u.name||u.uid;
+    const st=document.createElement('div');st.className='k';
+    st.textContent='Niveau '+LEVEL_NAMES[u.level]+' · score '+u.score+(u.last_seen?' · vu le '+new Date(u.last_seen*1000).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):' · jamais');
+    info.appendChild(nm);info.appendChild(st);
+    const bV=document.createElement('button');bV.className='ch';bV.style.height='34px';bV.textContent=u.validated?'Retirer l\'accès':'Valider';
+    bV.onclick=async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'affiliate',value:!u.validated});loadReaders();};
+    const bB=document.createElement('button');bB.className='ch';bB.style.height='34px';bB.textContent=u.blocked?'Débloquer':'Bloquer';
+    bB.onclick=async()=>{await api('/api/admin/user','POST',{uid:u.uid,action:'block',value:!u.blocked});loadReaders();};
+    const bE=document.createElement('button');bE.className='ch'+(u.elite?' sel':'');bE.style.height='34px';bE.textContent=u.elite?'Élite ✓':'Élite';
+    bE.onclick=async()=>{const r=await api('/api/admin/user','POST',{uid:u.uid,action:'elite',value:!u.elite});if(r)loadReaders();};
+    const bx=document.createElement('div');bx.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:6px';
+    const bL=document.createElement('button');bL.className='ch';bL.style.height='34px';bL.textContent='Niveau '+LEVEL_NAMES[u.level]+' · score '+u.score;
+    bL.onclick=async()=>{const v=prompt('Score secret de '+(u.name||u.uid)+' : '+u.score+' (niveau calculé : '+LEVEL_NAMES[u.level_computed]+').\nDébloquer un niveau pour cette personne : 0 Débutant, 1 Bronze, 2 Argent, 3 Or, 4 Diamant. 0 retire le déblocage.',String(u.level_unlock));if(v===null)return;const r=await api('/api/admin/user','POST',{uid:u.uid,action:'level',value:parseInt(v,10)});if(r)loadReaders();};
+    bx.appendChild(bV);bx.appendChild(bE);bx.appendChild(bL);bx.appendChild(bB);
+    if(S.is_owner&&!u.owner){const bA=document.createElement('button');bA.className='ch'+(u.sub_admin?' sel':'');bA.style.height='34px';bA.textContent=u.sub_admin?'Admin ✓':'Admin';
+      bA.onclick=async()=>{if(!u.sub_admin&&!confirm('Donner l\'accès admin à '+(u.name||u.uid)+' ?'))return;const r=await api('/api/admin/user','POST',{uid:u.uid,action:'subadmin',value:!u.sub_admin});if(r){loadReaders();loadTeam();}};
+      bx.appendChild(bA);}
+    d.appendChild(info);d.appendChild(bx);box.appendChild(d);
+  });
+}
+
+// --- Avatar Telegram ---
+const TGU=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
+const avHtml=c=>TGU.photo_url?'<img class="'+c+'" src="'+esc(TGU.photo_url)+'" alt="" referrerpolicy="no-referrer">':'<span class="'+c+'">'+esc(((S&&S.name)||TGU.first_name||'?').trim().charAt(0).toUpperCase())+'</span>';
+
+// --- Graphique de séance (vert/rouge, plus intense quand le résultat grandit) ---
+function drawChart(){
+  const svg=$('gsv'),card=$('gcard');if(!svg||!S)return;
+  const T=(S.trades||[]).filter(t=>t.st!=='open');
+  const W=320,H=150,P=12,n=Math.max(T.length,2);
+  const pts=[0];let cum=0;T.forEach(t=>{cum+=t.pnl;pts.push(cum);});
+  const mx=Math.max(0,...pts),mn=Math.min(0,...pts),rg=(mx-mn)||1;
+  const X=i=>P+i*(W-2*P)/n,Y=v=>P+(mx-v)/rg*(H-2*P-30),z=Y(0);
+  const goal=Math.max(S.goal||S.base*5,0.01),it=Math.min(1,Math.abs(cum)/goal);
+  const col=cum>=0?'34,197,94':'239,68,68';
+  const line=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const area=line+' L'+X(pts.length-1).toFixed(1)+' '+z.toFixed(1)+' L'+X(0).toFixed(1)+' '+z.toFixed(1)+' Z';
+  let h='<defs><clipPath id="cpU"><rect x="0" y="0" width="'+W+'" height="'+z.toFixed(1)+'"/></clipPath><clipPath id="cpD"><rect x="0" y="'+z.toFixed(1)+'" width="'+W+'" height="'+(H-z).toFixed(1)+'"/></clipPath></defs>';
+  h+='<path d="'+area+'" fill="rgba(34,197,94,'+(.16+.55*(cum>0?it:0)).toFixed(2)+')" clip-path="url(#cpU)"/>';
+  h+='<path d="'+area+'" fill="rgba(239,68,68,'+(.16+.55*(cum<0?it:0)).toFixed(2)+')" clip-path="url(#cpD)"/>';
+  h+='<line x1="'+P+'" x2="'+(W-P)+'" y1="'+z.toFixed(1)+'" y2="'+z.toFixed(1)+'" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 4"/>';
+  const ma=Math.max(1e-9,...T.map(t=>Math.abs(t.pnl))),bw=(W-2*P)/n*0.62;
+  T.forEach((t,i)=>{const hh=4+22*Math.abs(t.pnl)/ma,c=t.pnl>=0?'34,197,94':'239,68,68',op=(.35+.65*Math.abs(t.pnl)/ma).toFixed(2);
+    h+='<rect x="'+(X(i+0.5)-bw/2).toFixed(1)+'" y="'+(H-P-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="rgba('+c+','+op+')"/>';});
+  h+='<path d="'+line+'" fill="none" stroke="rgb('+col+')" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba('+col+',.9))"/>';
+  h+='<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(cum).toFixed(1)+'" r="4.5" fill="rgb('+col+')"/>';
+  svg.innerHTML=h;
+  card.style.background='linear-gradient(180deg,rgba('+col+','+(.07+.22*it).toFixed(2)+'),transparent)';
+  card.style.borderColor='rgba('+col+','+(.25+.55*it).toFixed(2)+')';
+  $('gNet').textContent=sg(cum);$('gNet').className=cls(cum);
+}
+
+// --- Transactions ---
+let xMode='demo',hist=null;
+async function renderTx(){
+  $('xD').classList.toggle('sel',xMode==='demo');$('xR').classList.toggle('sel',xMode==='real');
+  if(!hist){const j=await api('/api/history');if(!j)return;hist=j;}
+  const H=hist[xMode],t=H.days[0],tot=t.wins+t.losses;
+  $('xToday').innerHTML='<div class="k"><b>Aujourd\'hui</b></div><div class="v '+cls(t.net)+'" style="font-size:30px;margin:4px 0">'+sg(t.net)+'</div><div class="k"><b>'+t.trades+'</b> trades · <b>'+t.wins+'</b> victoires · <b>'+t.losses+'</b> pertes'+(tot?' · <b>'+Math.round(100*t.wins/tot)+' %</b>':'')+'</div>';
+  const mx=Math.max(0.01,...H.days.map(d=>Math.abs(d.net)));
+  $('xDays').innerHTML=H.days.map(d=>{const w=Math.round(8+92*Math.abs(d.net)/mx),c=d.net>=0?'34,197,94':'239,68,68',op=d.trades?(.35+.65*Math.abs(d.net)/mx).toFixed(2):'.15';
+    return '<div class="dayrow"><div><b>'+esc(d.label)+'</b><div class="k">'+d.trades+' trades</div></div><div class="bar2"><i style="width:'+(d.trades?w:0)+'%;background:rgba('+c+','+op+')"></i></div><b class="'+cls(d.net)+'">'+(d.trades?sg(d.net):'–')+'</b></div>';}).join('');
+  const m=H.month;
+  $('xMonth').innerHTML='<div class="tc"><b style="text-transform:capitalize">'+esc(m.label)+'</b><b class="'+cls(m.net)+'">'+sg(m.net)+'</b></div><div class="k" style="margin-top:4px"><b>'+m.trades+'</b> trades · <b>'+m.wins+'</b> victoires · <b>'+m.losses+'</b> pertes</div>'+(m.verdict?'<div style="margin-top:8px;font-weight:800">'+esc(m.verdict)+'</div>':'<div class="k" style="margin-top:6px">Pas encore de trades ce mois-ci.</div>');
+}
+$('xD').onclick=()=>{xMode='demo';renderTx();};$('xR').onclick=()=>{xMode='real';renderTx();};
+
+// --- Notice ---
+function renderNotice(){
+  if(!S)return;$('nAck').checked=!!S.notice_ack;$('nAck').disabled=!!S.notice_ack;
+  $('nSt').textContent=S.notice_ack?'Merci, tu peux lancer ta séance.':'Coche la case pour pouvoir lancer une séance.';
+}
+$('nAck').onchange=e=>{if(e.target.checked)act('/api/notice/ack').then(()=>{renderNotice();setTimeout(()=>show('home'),700);});};
+$('nPill').onclick=()=>show('notice');
+// Les liens s'ouvrent via Telegram (plus fiable que target=_blank dans la mini-app)
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.lnk');if(!a||!a.href)return;e.preventDefault();if(tg&&tg.openLink)tg.openLink(a.href);else window.open(a.href,'_blank');});
+
+
+// --- Onglet Signaux : 5 analyses séparées + proposition de lancement ---
+let sgKind='rb',SG=null;
+const SGK=[['trend','Tendance'],['zz','Zigzag'],['rb','Rebond'],['imp','Impulsion'],['me','Mes stats']];
+const SGL=Object.fromEntries(SGK);
+const SGD={
+  trend:'Tendance : les 3 durées vont dans le même sens. Elle suit le mouvement en cours.',
+  zz:'Zigzag : des allers-retours réguliers. Elle entre quand le prix repart du bas ou du haut de la zone.',
+  rb:'Rebond (Bollinger + RSI) : le prix vient de sortir de sa bande normale avec un RSI extrême, dans un marché calme, puis il repart dans l\'autre sens. Signal très court, valable environ 30 s.',
+  imp:'Impulsion : 3 bougies de 5 s dans le même sens, nettement plus fortes que la normale, qui cassent le plus haut ou le plus bas des 2,5 dernières minutes. Elle suit la cassure. Valable environ 25 s.',
+  me:'Mes stats : calculées sur tes propres trades (10 minimum par paire et par sens, sur le compte choisi). Ce n\'est pas une prévision du marché : seulement ce qui a marché pour toi jusqu\'ici.'};
+const SGH={trend:'1 min',zz:'1 min',rb:'5 s',imp:'5 s'};
+const dirTxt=d=>d==='up'?'Haussier':'Baissier';
+function blockOf(k){return k==='trend'?SIG:(SIG[k]||{live:[],recent:[],stats:null});}
+function mkLive(k,g){const t=SIG._t||Date.now()/1000;return Object.assign({},g,{kind:k,label:SGL[k],t0:t,exp:(g.ttl!=null?t+g.ttl:null)});}
+function allLive(){const o=[];['trend','zz','rb','imp'].forEach(k=>((blockOf(k).live)||[]).forEach(g=>{if(g.i>=0)o.push(mkLive(k,g));}));return o.sort((a,b)=>(b.exp!=null)-(a.exp!=null)||b.s-a.s);}
+function sigBtn(g,extra){
+  const up=g.d==='up',left=g.exp!=null?Math.max(0,Math.ceil(g.exp-Date.now()/1000)):null;
+  const sub=g.kind==='zz'?('Zigzag '+legsTxt(g.legs)+' · depuis '+ageS(g.age)):g.kind==='trend'?('3 durées alignées · depuis '+ageS(g.age)):(g.info||'');
+  return '<button class="pr sg" data-n="'+extra+'"><div class="tc"><b>'+(up?'▲ ':'▼ ')+esc(g.name)+'</b><span class="pill '+(up?'w':'l')+'">'+dirTxt(g.d)+' · '+g.s+' %</span></div><div class="k">'+esc(sub)+(left!=null?' · valable '+left+' s':'')+'</div></button>';
+}
+function renderMenuSignals(){
+  const sm=$('sigMenu');if(!sm)return;const L=allLive().slice(0,4);
+  let h='<div class="cd sigcard"><div class="tc" style="margin-bottom:6px"><b>Signaux</b><span class="k">gain '+((SIG.pay_band||[80,92])[0])+' à '+((SIG.pay_band||[80,92])[1])+' %</span></div>';
+  h+=L.length?L.map((g,n)=>'<div class="tc" style="gap:6px;align-items:stretch"><span class="pill o" style="align-self:center;flex:none">'+esc(g.label)+'</span><div style="flex:1;min-width:0">'+sigBtn(g,n)+'</div></div>').join(''):'<p class="k" style="margin:0">Aucun signal net pour l\'instant.</p>';
+  h+='<button class="ch" id="sgAll" style="width:100%;height:36px;margin-top:6px">Voir tous les signaux ›</button></div>';
+  sm.innerHTML=h;
+  sm.querySelectorAll('.sg').forEach(b=>b.onclick=()=>openSigGo(L[+b.dataset.n]));
+  $('sgAll').onclick=()=>show('sig');
+}
+function renderSigTab(){
+  if(!S||view!=='sig')return;
+  const tb=$('sgTabs');tb.innerHTML='';
+  SGK.forEach(([k,l])=>{const b=document.createElement('button');b.className='ch'+(sgKind===k?' sel':'');b.textContent=l;
+    const n=k==='me'?((SIG.me&&SIG.me.best)||[]).length:((blockOf(k).live)||[]).length;if(n)b.textContent=l+' · '+n;
+    b.onclick=()=>{sgKind=k;renderSigTab();};tb.appendChild(b);});
+  $('sgDesc').textContent=SGD[sgKind];
+  const box=$('sgList');let h='';
+  if(sgKind==='me'){
+    const M=SIG.me||{best:[],avoid:[],total:0,min_n:10};
+    const lst=M.best.map(x=>mkMe(x));
+    h+=lst.length?lst.map((g,n)=>'<button class="pr sg" data-n="'+n+'"><div class="tc"><b>'+(g.d==='up'?'▲ ':'▼ ')+esc(g.name)+'</b><span class="pill w">'+g.rate+' % · '+g.n_tr+' trades</span></div><div class="k">Net '+sg(g.net)+' sur ce compte'+(g.hn>=5?' · à cette heure : '+g.hr+' % ('+g.hn+' trades)':'')+'</div></button>').join(''):'<div class="cd"><p class="k" style="margin:0">Pas encore de combinaison rentable avec au moins '+M.min_n+' trades (paire + sens) sur ce compte. Tu as '+M.total+' trade(s) clôturé(s) ici.</p></div>';
+    if(M.avoid.length)h+='<div class="lb">À éviter pour l\'instant</div>'+M.avoid.map(x=>'<div class="pr ex"><div class="tc"><b>'+(x.d==='up'?'▲ ':'▼ ')+esc(x.name)+'</b><span class="pill l">'+x.rate+' % · '+x.n+' trades</span></div><div class="k">Net '+sg(x.net)+'</div></div>').join('');
+    h+='<p class="k" style="margin:8px 0 0">Pour être à l\'équilibre il faut gagner environ 52 à 56 % des trades selon le gain de la paire.</p>';
+    box.innerHTML=h;box.querySelectorAll('.sg').forEach(b=>b.onclick=()=>openSigGo(lst[+b.dataset.n]));
+    $('sgJrn').textContent='';
+    return;
+  }
+  const B=blockOf(sgKind),live=(B.live||[]).filter(g=>g.i>=0).map(g=>mkLive(sgKind,g));
+  h+=live.length?live.map((g,n)=>sigBtn(g,n)).join(''):'<div class="cd"><p class="k" style="margin:0">Aucun signal '+SGL[sgKind].toLowerCase()+' pour l\'instant. Les signaux apparaissent ici dès qu\'ils sont détectés.</p></div>';
+  box.innerHTML=h;box.querySelectorAll('.sg').forEach(b=>b.onclick=()=>openSigGo(live[+b.dataset.n]));
+  const st=B.stats,rec=(B.recent||[]).slice(0,5);
+  $('sgJrn').innerHTML=(st&&st.judged?'<b>Journal '+st.days+' j</b> : '+st.rate+' % dans le sens annoncé après '+SGH[sgKind]+' ('+st.judged+' jugés, hasard ≈ 50 %).':'<b>Journal</b> : pas encore de signal jugé.')+(rec.length?'<br>'+rec.map(r=>(r.hit===1?'✓':r.hit===0?'✗':r.hit===-1?'=':'…')+' '+esc(r.name)+' '+(r.d==='up'?'▲':'▼')+' '+ago(r.ts)).join(' · '):'');
+}
+function mkMe(x){return {i:x.i,d:x.d,name:x.name,kind:'me',label:'Mes stats',s:Math.round(x.rate),rate:x.rate,n_tr:x.n,net:x.net,hn:x.hn,hr:x.hr,exp:null,t0:Date.now()/1000,age:0,info:x.rate+' % de victoires sur '+x.n+' trades · net '+sg(x.net)};}
+function openSigGo(g){
+  if(!g||!S)return;
+  SG=Object.assign({},g,{base:S.base,goal:S.goal});
+  show('sigGo');
+}
+function renderSigGo(){
+  if(!S||!SG)return;
+  const p=S.pairs[SG.i];if(!p){show('sig');return;}
+  const up=SG.d==='up';
+  $('sgName').textContent=(up?'▲ ':'▼ ')+SG.name;
+  $('sgDir').textContent=dirTxt(SG.d);$('sgDir').className='pill '+(up?'w':'l');
+  $('sgKind').textContent='Analyse '+SG.label+(SG.kind==='me'?'':' · force '+SG.s+' %')+' · gain '+p.pay+' %';
+  $('sgInfo').textContent=SG.info||'';
+  const real=S.mode==='real';
+  $('sgMd').classList.toggle('sel',!real);$('sgMr').classList.toggle('sel',real);
+  chips('sgB',BASES,SG.base,v=>{SG.base=v;renderSigGo();},v=>'$'+v);
+  const locked=(S.bal.real||0)<1000,bs=$('sgB').children;
+  BASES.forEach((v,i)=>{if(v>=10&&locked&&bs[i]){bs[i].disabled=true;bs[i].textContent='$'+v+' 🔒';}});
+  $('sgLock').textContent=locked?'La mise de $10 se débloque quand ton solde réel atteint $1000.':'';
+  chips('sgG',GOALS,SG.goal,v=>{SG.goal=v;renderSigGo();},v=>'$'+v);
+  $('sgEx').textContent=MGS(SG.base,p.pay,4).map(v=>'$'+f2(v)).join(' → ');
+  $('sgSum').textContent=p.n+' · '+dirTxt(SG.d)+' · $'+f2(SG.base)+' · objectif $'+f2(SG.goal)+' · 5 s';
+  $('sgLaunch').disabled=!!S.running;
+  sgTick();
+}
+function sgTick(){
+  if(view!=='sigGo'||!SG)return;
+  const el=$('sgTtl'),now=Date.now()/1000;let t='',c='ttl ok',lab='LANCER';
+  if(SG.exp!=null){const left=Math.ceil(SG.exp-now);
+    if(left>0)t='Signal valable encore '+left+' s';else{t='Signal expiré depuis '+(-left)+' s : le marché a peut-être changé.';c='ttl no';lab='LANCER QUAND MÊME';}}
+  else if(SG.kind==='me')t='D\'après tes trades passés, pas une prévision.';
+  else t='Signal actif depuis '+ageS((SG.age||0)+Math.round(now-SG.t0));
+  el.textContent=t;el.className=c;
+  if(!S.running)$('sgLaunch').textContent=lab;else $('sgLaunch').textContent='Une séance est déjà en cours';
+}
+setInterval(sgTick,1000);
+$('sgMd').onclick=async()=>{await act('/api/config',{mode:'demo'});renderSigGo();};
+$('sgMr').onclick=async()=>{await act('/api/config',{mode:'real'});renderSigGo();};
+$('sgLaunch').onclick=async()=>{
+  if(!S||!SG)return;
+  if(!S.validated){setErr('Ton accès au trading n\'est pas encore validé par le mentor.');return;}
+  if(!S.gate.ok){setErr(S.gate.reason);return;}
+  if(!(S.conn.demo||S.conn.real)){setErr('Connecte d\'abord ton compte Pocket Option.');show('acct');return;}
+  if(!S.notice_ack){setErr('Lis la notice et coche la case avant de commencer.');show('notice');return;}
+  $('sgLaunch').disabled=true;
+  const c=await act('/api/config',{pair:SG.i,dir:SG.d==='up'?'call':'put',base:SG.base,goal:SG.goal,dur:5});
+  if(c){const j=await act('/api/start');if(j){wasRunning=true;show('run');}}
+  $('sgLaunch').disabled=!!(S&&S.running);
+};
+
+// --- Événements ---
+$('tT').onclick=()=>show(S&&S.running?'run':'home');
+$('tP').onclick=()=>show('prof');
+$('tX').onclick=()=>show('tx');
+$('stSwitch').onclick=async()=>{if(S.settings.trading_enabled&&!confirm('Suspendre le trading pour tous les élèves ?'))return;await api('/api/admin/settings','POST',{trading_enabled:!S.settings.trading_enabled});await refresh();renderSettings();};
+$('vwBtn').onclick=async()=>{const j=await api('/api/admin/view','POST',{user_view:!S.user_view});if(j){await refresh();renderProf();}};
+$('rfShare').onclick=()=>{const R=S.ref||{};if(!R.link)return;const u='https://t.me/share/url?url='+encodeURIComponent(R.link)+'&text='+encodeURIComponent("Rejoins-moi sur iMi BMAX, l'assistant de trading de MyziMind Oz :");if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');};
+$('rfBtn').onclick=async()=>{const n=parseInt($('rfX').value||'0',10);if(!(n>0))return;const j=await api('/api/energy/exchange','POST',{amount:n});if(j){$('rfX').value='';await refresh();renderProf();}};
+$('stSave').onclick=async()=>{const j=await api('/api/admin/settings','POST',{open_min:strToMin($('stOpen').value),close_min:strToMin($('stClose').value),base_daily:parseInt($('stBase').value||'0',10),elite_daily:parseInt($('stElite').value||'0',10),notice:$('stNotice').value});if(j){await refresh();renderSettings();}};
+$('tAd').onclick=()=>show('admin');
+document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>show(b.dataset.b));
+$('mD').onclick=()=>act('/api/config',{mode:'demo'});
+$('mR').onclick=()=>act('/api/config',{mode:'real'});
+$('connDot').onclick=()=>show('acct');
+$('bmD').onclick=()=>act('/api/config',{mode:'demo'});$('bmR').onclick=()=>act('/api/config',{mode:'real'});
+document.querySelectorAll('#pSeg .ch').forEach(b=>b.onclick=()=>{profTab=b.dataset.p;renderProf();});
+$('goP').onclick=()=>{
+  if(S&&!S.validated){setErr('Ton accès au trading n\'est pas encore validé par le mentor.');return;}
+  if(S&&!S.gate.ok){setErr(S.gate.reason);return;}
+  if(S&&!(S.conn.demo||S.conn.real)){setErr('Connecte d\'abord ton compte Pocket Option.');show('acct');return;}
+  if(S&&!S.notice_ack){setErr('Lis la notice et coche la case avant de commencer.');show('notice');return;}
+  show('cfg');
+};
+$('nx').onclick=()=>show('pairs');
+$('dC').onclick=()=>act('/api/config',{dir:'call'});
+$('dP').onclick=()=>act('/api/config',{dir:'put'});
+$('go').onclick=async()=>{const j=await act('/api/start');if(j){wasRunning=true;show('run');}};
+$('stop2').onclick=()=>act('/api/stop');
+$('pz').onclick=()=>act('/api/pause');
+$('stop').onclick=()=>act('/api/stop');
+$('again').onclick=()=>show('cfg');
+$('menu').onclick=()=>show('mnu');
+$('cn').onclick=async()=>{
+  if(S.conn.demo||S.conn.real){await act('/api/disconnect');return;}
+  $('cn').disabled=true;$('cn').textContent='Connexion…';
+  const j=await act('/api/connect',{ssid:$('poSsid').value,consent:$('poConsent').checked});
+  $('cn').disabled=false;render();
+  if(j)$('poSsid').value='';
+};
+$('showPhoto').onchange=e=>act('/api/config',{show_photo:e.target.checked}).then(()=>renderProf());
+$('lD').onclick=()=>{lbMode='demo';renderProf();};
+$('lR').onclick=()=>{lbMode='real';renderProf();};
+$('gSave').onclick=async()=>{
+  const j=await api('/api/admin/group','POST',{name:$('gName').value,max_base:$('gBase').value,max_total:$('gTotal').value,max_k:$('gK').value,real_allowed:$('gReal').checked});
+  if(j)loadAdmin();
+};
+
+refresh().then(()=>{if(S&&S.running)show('run');else show(isConn()?'mnu':'acct');});
+setInterval(()=>{if(view==='run'||(S&&S.running))refresh();},1500);
+</script>
+</body></html>
