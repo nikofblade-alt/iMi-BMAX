@@ -33,7 +33,7 @@ def init(db):
     cols = {r[1] for r in c.execute("PRAGMA table_info(users)").fetchall()}
     for name, ddl in (("elite", "INTEGER DEFAULT 0"), ("referred_by", "INTEGER"), ("ref_rewarded", "INTEGER DEFAULT 0"),
                       ("energy", "INTEGER DEFAULT 0"), ("credits", "INTEGER DEFAULT 0"), ("sub_admin", "INTEGER DEFAULT 0"), ("level_unlock", "INTEGER DEFAULT 0"),
-                      ("game_last", "REAL DEFAULT 0"), ("unlimited_until", "REAL DEFAULT 0"), ("notice_ack", "INTEGER DEFAULT 0"), ("alerts", "INTEGER DEFAULT 0"), ("gain_alerts", "INTEGER DEFAULT 1"), ("po_ssid_demo", "TEXT DEFAULT ''"), ("po_ssid_real", "TEXT DEFAULT ''"),
+                      ("game_last", "REAL DEFAULT 0"), ("unlimited_until", "REAL DEFAULT 0"), ("notice_ack", "INTEGER DEFAULT 0"), ("alerts", "INTEGER DEFAULT 0"),
                       ("approved", "INTEGER DEFAULT 1")):
         if name not in cols:
             c.execute("ALTER TABLE users ADD COLUMN %s %s" % (name, ddl))
@@ -629,20 +629,6 @@ def set_alerts(db, uid: int, on: bool):
     conn.execute("UPDATE users SET alerts=? WHERE uid=?", (1 if on else 0, uid))
     conn.commit()
     conn.close()
-
-
-def set_gain_alerts(db, uid: int, on: bool):
-    conn = sqlite3.connect(db)
-    conn.execute("UPDATE users SET gain_alerts=? WHERE uid=?", (1 if on else 0, uid))
-    conn.commit()
-    conn.close()
-
-
-def get_gain_alerts(db, uid: int) -> bool:
-    conn = sqlite3.connect(db)
-    row = conn.execute("SELECT gain_alerts FROM users WHERE uid=?", (uid,)).fetchone()
-    conn.close()
-    return True if row is None or row[0] is None else bool(row[0])
 
 
 def get_alerts(db, uid: int) -> bool:
